@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telephone - World Government Inventions Portal</title>
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #1a2a6c, #2a4a7c);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            font-size: 1.5rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #4da0ff;
+        }
+        
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 1rem 0;
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .breadcrumb ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        .breadcrumb li {
+            margin-right: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .breadcrumb li:after {
+            content: ">";
+            margin-left: 0.5rem;
+            color: #777;
+        }
+        
+        .breadcrumb li:last-child:after {
+            content: "";
+        }
+        
+        .breadcrumb a {
+            color: #1a2a6c;
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Invention Detail */
+        .invention-detail {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .invention-media {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .invention-image {
+            height: 300px;
+            background: linear-gradient(135deg, #2E8B57, #228B22);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+            margin-top: 1.5rem;
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 4px;
+        }
+        
+        .invention-info {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .invention-title {
+            color: #1a2a6c;
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 0.5rem;
+        }
+        
+        .invention-meta {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .meta-label {
+            font-size: 0.8rem;
+            color: #666;
+            margin-bottom: 0.3rem;
+        }
+        
+        .meta-value {
+            font-weight: 500;
+            color: #1a2a6c;
+        }
+        
+        .invention-description {
+            margin-bottom: 2rem;
+        }
+        
+        .invention-description h3 {
+            color: #1a2a6c;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .invention-description p {
+            margin-bottom: 1rem;
+            color: #555;
+        }
+        
+        .impact-list {
+            list-style-type: none;
+            margin-left: 1rem;
+        }
+        
+        .impact-list li {
+            margin-bottom: 0.8rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        
+        .impact-list li:before {
+            content: "📞";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        
+        /* Additional Info */
+        .additional-info {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3rem;
+        }
+        
+        .info-section {
+            margin-bottom: 2rem;
+        }
+        
+        .info-section h3 {
+            color: #1a2a6c;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            border-bottom: 1px solid #e9ecef;
+            padding-bottom: 0.5rem;
+        }
+        
+        .timeline {
+            position: relative;
+            margin-left: 1rem;
+        }
+        
+        .timeline:before {
+            content: "";
+            position: absolute;
+            left: -1rem;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #1a2a6c;
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+        }
+        
+        .timeline-item:before {
+            content: "";
+            position: absolute;
+            left: -1.5rem;
+            top: 0.3rem;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #1a2a6c;
+        }
+        
+        .timeline-year {
+            font-weight: bold;
+            color: #1a2a6c;
+        }
+        
+        /* Evolution Grid */
+        .evolution-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        
+        .evolution-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            border-top: 4px solid #2E8B57;
+            transition: transform 0.3s;
+        }
+        
+        .evolution-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .evolution-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .evolution-name {
+            font-weight: bold;
+            color: #1a2a6c;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Technical Specifications */
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .spec-card {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 6px;
+            border-left: 4px solid #228B22;
+        }
+        
+        .spec-name {
+            font-weight: bold;
+            color: #1a2a6c;
+            margin-bottom: 0.3rem;
+        }
+        
+        .spec-value {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        /* Statistics Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .stat-card {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 6px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #1a2a6c;
+            margin-bottom: 0.3rem;
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #1a2a6c;
+            color: white;
+            padding: 0.7rem 1.2rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.3s;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        .btn:hover {
+            background: #2a4a7c;
+        }
+        
+        /* Footer */
+        footer {
+            background: #1a2a6c;
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section ul li a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ccc;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+            }
+            
+            .invention-detail {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .invention-meta {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .evolution-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .specs-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <!-- Placeholder for logo -->
+                <div style="width: 50px; height: 50px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+                    <span style="color: #1a2a6c; font-weight: bold;">WG</span>
+                </div>
+                <h1>World Government Inventions Portal</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="CaseStudy.html">Home</a></li>
+                    <li><a href="Inventions.html">All Inventions</a></li>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="signup.html">Sign Up</a></li>
+                    <li><a href="admin.html">Admin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="inventions.html">Inventions</a></li>
+                <li><span>Telephone</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Invention Detail -->
+        <div class="invention-detail">
+            <div class="invention-media">
+                <div class="invention-image">
+                    📞 Telephone Evolution & Communication
+                </div>
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/j3RbnsHTuVw?si=bcIKRG_z_LQ4zNXn" title="History of the Telephone" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+            </div>
+            
+            <div class="invention-info">
+                <h1 class="invention-title">The Telephone</h1>
+                
+                <div class="invention-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">Inventor</span>
+                        <span class="meta-value">Alexander Graham Bell</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Country of Origin</span>
+                        <span class="meta-value">United States</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Year Invented</span>
+                        <span class="meta-value">1876</span>
+                    </div>
+                    <div class="meta-label">Category</span>
+                        <span class="meta-value">Communication Technology</span>
+                    </div>
+                </div>
+                
+                <div class="invention-description">
+                    <h3>About This Revolutionary Invention</h3>
+                    <p>The telephone is a telecommunications device that permits two or more users to conduct a conversation when they are too far apart to be easily heard directly. It converts sound, typically and most efficiently the human voice, into electronic signals that are transmitted via cables and other communication channels to another telephone which reproduces the sound to the receiving user.</p>
+                    
+                    <p>Alexander Graham Bell was awarded the first U.S. patent for the invention of the telephone in 1876. His groundbreaking work built upon earlier research by inventors like Antonio Meucci and Elisha Gray, but Bell's successful demonstration and patent secured his place in history as the telephone's primary inventor.</p>
+                    
+                    <h3>Uses and Applications</h3>
+                    <ul class="impact-list">
+                        <li>Personal communication between individuals across distances</li>
+                        <li>Business communications and corporate operations</li>
+                        <li>Emergency services and public safety communications</li>
+                        <li>Long-distance relationships and family connections</li>
+                        <li>Customer service and support centers</li>
+                        <li>Telemarketing and sales operations</li>
+                        <li>Remote work and telecommuting capabilities</li>
+                        <li>International diplomacy and government communications</li>
+                    </ul>
+                    
+                    <h3>Global Impact</h3>
+                    <p>The telephone revolutionized human communication by enabling instant voice communication across vast distances. It transformed business operations, accelerated the pace of commerce, strengthened social and family bonds across geographic boundaries, and became an essential tool for emergency services, fundamentally changing how societies function and interact.</p>
+                </div>
+                
+                <a href="inventions.html" class="btn">Back to All Inventions</a>
+            </div>
+        </div>
+        
+        <!-- Additional Information -->
+        <div class="additional-info">
+            <div class="info-section">
+                <h3>Historical Timeline</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-year">1876</div>
+                        <p>Alexander Graham Bell patents the telephone and makes the first successful transmission</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1877</div>
+                        <p>First permanent outdoor telephone wire installed and Bell Telephone Company founded</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1878</div>
+                        <p>First telephone exchange opened in New Haven, Connecticut</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1889</div>
+                        <p>Almon Strowger invents the automatic telephone exchange</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1915</div>
+                        <p>First transcontinental telephone call from New York to San Francisco</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1927</div>
+                        <p>First transatlantic telephone service using radio waves</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1947</div>
+                        <p>AT&T introduces mobile telephone service</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1963</div>
+                        <p>Touch-tone telephones introduced</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1973</div>
+                        <p>First modern mobile phone call made by Martin Cooper</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <h3>Evolution of Telephone Technology</h3>
+                <div class="evolution-grid">
+                    <div class="evolution-card">
+                        <div class="evolution-icon">🎙️</div>
+                        <div class="evolution-name">Candlestick</div>
+                        <p>Early upright design with separate earpiece</p>
+                    </div>
+                    <div class="evolution-card">
+                        <div class="evolution-icon">📞</div>
+                        <div class="evolution-name">Rotary Dial</div>
+                        <p>Classic design with circular number dial</p>
+                    </div>
+                    <div class="evolution-card">
+                        <div class="evolution-icon">🔢</div>
+                        <div class="evolution-name">Touch-Tone</div>
+                        <p>Push-button keypad for faster dialing</p>
+                    </div>
+                    <div class="evolution-card">
+                        <div class="evolution-icon">📠</div>
+                        <div class="evolution-name">Cordless</div>
+                        <p>Wireless handsets for mobility</p>
+                    </div>
+                    <div class="evolution-card">
+                        <div class="evolution-icon">📱</div>
+                        <div class="evolution-name">Mobile</div>
+                        <p>Cellular technology for complete portability</p>
+                    </div>
+                    <div class="evolution-card">
+                        <div class="evolution-icon">💻</div>
+                        <div class="evolution-name">VoIP</div>
+                        <p>Internet-based telephone service</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <h3>Technical Specifications</h3>
+                <div class="specs-grid">
+                    <div class="spec-card">
+                        <div class="spec-name">First Transmission</div>
+                        <div class="spec-value">"Mr. Watson, come here - I want to see you" - March 10, 1876</div>
+                    </div>
+                    <div class="spec-card">
+                        <div class="spec-name">Original Patent</div>
+                        <div class="spec-value">US Patent No. 174,465 - "Improvement in Telegraphy"</div>
+                    </div>
+                    <div class="spec-card">
+                        <div class="spec-name">Early Transmission Range</div>
+                        <div class="spec-value">Approximately 6 miles with early equipment</div>
+                    </div>
+                    <div class="spec-card">
+                        <div class="spec-name">Key Components</div>
+                        <div class="spec-value">Transmitter, receiver, switching system, wiring</div>
+                    </div>
+                    <div class="spec-card">
+                        <div class="spec-name">Signal Type</div>
+                        <div class="spec-value">Analog electrical signals (original), now digital</div>
+                    </div>
+                    <div class="spec-card">
+                        <div class="spec-name">Power Source</div>
+                        <div class="spec-value">Local battery (early), central office power (modern)</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <h3>Telephone Statistics</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">2.8B+</div>
+                        <div class="stat-label">Fixed Lines Worldwide</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">7.3B+</div>
+                        <div class="stat-label">Mobile Subscriptions</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">3T+</div>
+                        <div class="stat-label">Minutes Used Annually</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">99.7%</div>
+                        <div class="stat-label">Global Population Coverage</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <h3>Interesting Facts</h3>
+                <ul class="impact-list">
+                    <li>Alexander Graham Bell's first words on the telephone were "Mr. Watson, come here - I want to see you"</li>
+                    <li>The telephone patent (No. 174,465) is considered the most valuable patent ever issued</li>
+                    <li>Bell offered to sell his telephone patent to Western Union for $100,000, but they refused</li>
+                    <li>The first telephone book was only one page long and contained 50 names</li>
+                    <li>In 1927, a three-minute call from New York to London cost $75 (equivalent to $1,100 today)</li>
+                    <li>The "Hello" greeting was popularized by Thomas Edison, while Bell preferred "Ahoy"</li>
+                    <li>The world's longest telephone cable (SEA-ME-WE 3) stretches 39,000 km across 33 countries</li>
+                </ul>
+            </div>
+            
+            <div class="info-section">
+                <h3>Patent Controversy</h3>
+                <p>The invention of the telephone was surrounded by significant controversy and legal battles. Several inventors, including Elisha Gray and Antonio Meucci, claimed to have invented the telephone or similar devices before Bell. Gray filed a patent caveat on the same day Bell filed his patent application, leading to years of litigation.</p>
+                
+                <p>Antonio Meucci, an Italian inventor, demonstrated a working voice communication device in 1854 and filed a patent caveat in 1871, but due to financial difficulties, he couldn't renew it. In 2002, the U.S. House of Representatives recognized Meucci's contributions to the invention of the telephone, though Bell remains credited with the first successful patent and demonstration.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h3>World Government Inventions Portal</h3>
+                <p>Documenting the 100 greatest inventions that transformed human civilization and shaped our modern world.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="CaseStudy.html">Home</a></li>
+                    <li><a href="Inventions.html">All Inventions</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Categories</h3>
+                <ul>
+                    <li><a href="category-communication.html">Communication</a></li>
+                    <li><a href="category-technology.html">Technology</a></li>
+                    <li><a href="category-19th-century.html">19th Century</a></li>
+                    <li><a href="category-electronics.html">Electronics</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container copyright">
+            <p>&copy; 2023 World Government. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Simple interaction for the timeline
+            const timelineItems = document.querySelectorAll('.timeline-item');
+            
+            timelineItems.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateX(5px)';
+                    this.style.transition = 'transform 0.3s ease';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateX(0)';
+                });
+            });
+            
+            // Interactive evolution cards
+            const evolutionCards = document.querySelectorAll('.evolution-card');
+            
+            evolutionCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.boxShadow = '0 8px 25px rgba(46, 139, 87, 0.2)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.boxShadow = '0 4px 15px rgba(0,0,0,0.1)';
+                });
+            });
+            
+            // Interactive stat cards
+            const statCards = document.querySelectorAll('.stat-card');
+            
+            statCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.05)';
+                    this.style.transition = 'transform 0.3s ease';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+            
+            console.log('Telephone detail page loaded');
+        });
+    </script>
+</body>
+</html>

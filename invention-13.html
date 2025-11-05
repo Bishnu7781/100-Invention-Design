@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radio - World Government Inventions Portal</title>
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #1a2a6c, #2a4a7c);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            font-size: 1.5rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #4da0ff;
+        }
+        
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 1rem 0;
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .breadcrumb ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        .breadcrumb li {
+            margin-right: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .breadcrumb li:after {
+            content: ">";
+            margin-left: 0.5rem;
+            color: #777;
+        }
+        
+        .breadcrumb li:last-child:after {
+            content: "";
+        }
+        
+        .breadcrumb a {
+            color: #1a2a6c;
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Invention Detail */
+        .invention-detail {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .invention-media {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .invention-image {
+            height: 300px;
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+            margin-top: 1.5rem;
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 4px;
+        }
+        
+        .invention-info {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .invention-title {
+            color: #1a2a6c;
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 0.5rem;
+        }
+        
+        .invention-meta {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .meta-label {
+            font-size: 0.8rem;
+            color: #666;
+            margin-bottom: 0.3rem;
+        }
+        
+        .meta-value {
+            font-weight: 500;
+            color: #1a2a6c;
+        }
+        
+        .invention-description {
+            margin-bottom: 2rem;
+        }
+        
+        .invention-description h3 {
+            color: #1a2a6c;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .invention-description p {
+            margin-bottom: 1rem;
+            color: #555;
+        }
+        
+        .impact-list {
+            list-style-type: none;
+            margin-left: 1rem;
+        }
+        
+        .impact-list li {
+            margin-bottom: 0.8rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        
+        .impact-list li:before {
+            content: "📻";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        
+        /* Additional Info */
+        .additional-info {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3rem;
+        }
+        
+        .info-section {
+            margin-bottom: 2rem;
+        }
+        
+        .info-section h3 {
+            color: #1a2a6c;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            border-bottom: 1px solid #e9ecef;
+            padding-bottom: 0.5rem;
+        }
+        
+        .timeline {
+            position: relative;
+            margin-left: 1rem;
+        }
+        
+        .timeline:before {
+            content: "";
+            position: absolute;
+            left: -1rem;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #1a2a6c;
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+        }
+        
+        .timeline-item:before {
+            content: "";
+            position: absolute;
+            left: -1.5rem;
+            top: 0.3rem;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #1a2a6c;
+        }
+        
+        .timeline-year {
+            font-weight: bold;
+            color: #1a2a6c;
+        }
+        
+        /* Evolution Grid */
+        .evolution-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        
+        .evolution-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            border-top: 4px solid #9b59b6;
+            transition: transform 0.3s;
+        }
+        
+        .evolution-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .evolution-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .evolution-name {
+            font-weight: bold;
+            color: #1a2a6c;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Technical Specifications */
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .spec-card {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 6px;
+            border-left: 4px solid #8e44ad;
+        }
+        
+        .spec-name {
+            font-weight: bold;
+            color: #1a2a6c;
+            margin-bottom: 0.3rem;
+        }
+        
+        .spec-value {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        /* Statistics Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .stat-card {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 6px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #1a2a6c;
+            margin-bottom: 0.3rem;
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        /* Applications Grid */
+        .applications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        
+        .application-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            border-top: 4px solid #9b59b6;
+            transition: transform 0.3s;
+        }
+        
+        .application-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .application-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .application-name {
+            font-weight: bold;
+            color: #1a2a6c;
+            margin-bottom: 0.5rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #1a2a6c;
+            color: white;
+            padding: 0.7rem 1.2rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.3s;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        .btn:hover {
+            background: #2a4a7c;
+        }
+        
+        /* Footer */
+        footer {
+            background: #1a2a6c;
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section ul li a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ccc;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+            }
+            
+            .invention-detail {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .invention-meta {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .evolution-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .specs-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .applications-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <!-- Placeholder for logo -->
+                <div style="width: 50px; height: 50px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+                    <span style="color: #1a2a6c; font-weight: bold;">WG</span>
+                </div>
+                <h1>World Government Inventions Portal</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="CaseStudy.html">Home</a></li>
+                    <li><a href="Inventions.html">All Inventions</a></li>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="signup.html">Sign Up</a></li>
+                    <li><a href="admin.html">Admin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <ul>
+                <li><a href="CaseStudy.html">Home</a></li>
+                <li><a href="Inventions.html">Inventions</a></li>
+                <li><span>Radio</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Invention Detail -->
+        <div class="invention-detail">
+            <div class="invention-media">
+                <div class="invention-image">
+                    📻 Wireless Communication Revolution
+                </div>
+                <div class="video-container">
+                    <iframe width="560" height="315" src="https://www.youtube.com/embed/QX11ezGIbrw?si=GU0i0ro9BG-GZIKK" title="History of Radio" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+            </div>
+            
+            <div class="invention-info">
+                <h1 class="invention-title">Radio</h1>
+                
+                <div class="invention-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">Key Inventor</span>
+                        <span class="meta-value">Guglielmo Marconi</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Country of Origin</span>
+                        <span class="meta-value">Italy</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Year Developed</span>
+                        <span class="meta-value">1895</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Category</span>
+                        <span class="meta-value">Communication Technology</span>
+                    </div>
+                </div>
+                
+                <div class="invention-description">
+                    <h3>About This Wireless Revolution</h3>
+                    <p>Radio is the technology of signaling and communicating using radio waves, which are electromagnetic waves with frequencies between 30 hertz and 300 gigahertz. Radio waves are generated by transmitters and received by radio receivers, which contain antennas that capture the radio waves and convert the information carried by them to a usable form.</p>
+                    
+                    <p>Guglielmo Marconi is credited with developing the first practical radio transmission system. Building on the theoretical work of James Clerk Maxwell and the experimental work of Heinrich Hertz, Marconi successfully demonstrated wireless telegraphy over increasing distances, culminating in the first transatlantic radio transmission in 1901.</p>
+                    
+                    <h3>Uses and Applications</h3>
+                    <ul class="impact-list">
+                        <li>Broadcasting news, music, and entertainment</li>
+                        <li>Emergency communications and disaster response</li>
+                        <li>Military communications and defense systems</li>
+                        <li>Aviation and maritime navigation</li>
+                        <li>Amateur radio and citizen communications</li>
+                        <li>Wireless telegraphy and early telecommunications</li>
+                        <li>Police, fire, and emergency services</li>
+                        <li>Space communication and satellite links</li>
+                        <li>Wireless internet and modern networking</li>
+                    </ul>
+                    
+                    <h3>Global Impact</h3>
+                    <p>Radio revolutionized communication by making it possible to transmit information instantly across vast distances without physical connections. It transformed entertainment, created new forms of mass media, enabled global news distribution, and became essential for emergency services, transportation, and military operations. Radio laid the foundation for all subsequent wireless technologies.</p>
+                </div>
+                
+                <a href="Inventions.html" class="btn">Back to All Inventions</a>
+            </div>
+        </div>
+        
+        <!-- Additional Information -->
+        <div class="additional-info">
+            <div class="info-section">
+                <h3>Historical Timeline</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-year">1864</div>
+                        <p>James Clerk Maxwell publishes theory of electromagnetic fields, predicting radio waves</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1887</div>
+                        <p>Heinrich Hertz experimentally proves existence of radio waves</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1895</div>
+                        <p>Guglielmo Marconi sends first wireless telegraph signals over 1.5 miles</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1901</div>
+                        <p>Marconi successfully transmits first transatlantic radio signal</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1906</div>
+                        <p>Reginald Fessenden conducts first radio broadcast of voice and music</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1920</div>
+                        <p>First commercial radio station (KDKA) begins regular broadcasting</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1920s</div>
+                        <p>"Golden Age of Radio" begins with entertainment and news programming</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1933</div>
+                        <p>Edwin Armstrong invents FM radio, providing superior sound quality</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1947</div>
+                        <p>Transistor invented, leading to portable radios</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1960s</div>
+                        <p>FM radio becomes dominant for music broadcasting</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2000s</div>
+                        <p>Digital radio and satellite radio services emerge</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <h3>Evolution of Radio Technology</h3>
+                <div class="evolution-grid">
+                    <div class="evolution-card">
+                        <div class="evolution-icon">⚡</div>
+                        <div class="evolution-name">Spark Gap</div>
+                        <p>Early wireless telegraphy using spark transmitters</p>
+                    </div>
+                    <div class="evolution-card">
+                        <div class="evolution-icon">📡</div>
+                        <div class="evolution-name">AM Radio</div>
+                        <p>Amplitude modulation for voice broadcasting</p>
+                    </div>
+                    <div class="evolution-card">
+                        <div class="evolution-icon">🎵</div>
+                        <div class="evolution-name">FM Radio</div>
+                        <p>Frequency modulation for high-fidelity sound</p>
+                    </div>
+                    <div class="evolution-card">
+                        <div class="evolution-icon">🔋</div>
+                        <div class="evolution-name">Transistor Radio</div>
+                        <p>Portable radios using transistor technology</p>
+                    </div>
+                    <div class="evolution-card">
+                        <div class="evolution-icon">🛰️</div>
+                        <div class="evolution-name">Satellite Radio</div>
+                        <p>Digital broadcasting via satellites</p>
+                    </div>
+                    <div class="evolution-card">
+                        <div class="evolution-icon">📶</div>
+                        <div class="evolution-name">Digital Radio</div>
+                        <p>HD Radio and DAB digital broadcasting</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <h3>Technical Specifications</h3>
+                <div class="specs-grid">
+                    <div class="spec-card">
+                        <div class="spec-name">First Successful Transmission</div>
+                        <div class="spec-value">Marconi's 1895 demonstration over 1.5 miles</div>
+                    </div>
+                    <div class="spec-card">
+                        <div class="spec-name">Frequency Range</div>
+                        <div class="spec-value">3 kHz to 300 GHz (radio spectrum)</div>
+                    </div>
+                    <div class="spec-card">
+                        <div class="spec-name">Key Innovation</div>
+                        <div class="spec-value">Wireless transmission using electromagnetic waves</div>
+                    </div>
+                    <div class="spec-card">
+                        <div class="spec-name">Transmission Methods</div>
+                        <div class="spec-value">AM, FM, SSB, digital modulation schemes</div>
+                    </div>
+                    <div class="spec-card">
+                        <div class="spec-name">Early Range</div>
+                        <div class="spec-value">Few miles (1895) to transatlantic (1901)</div>
+                    </div>
+                    <div class="spec-card">
+                        <div class="spec-name">Modern Applications</div>
+                        <div class="spec-value">Broadcasting, cellular, WiFi, Bluetooth, GPS</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <h3>Radio Statistics</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">75%</div>
+                        <div class="stat-label">Global Population Reach</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">44K+</div>
+                        <div class="stat-label">Radio Stations Worldwide</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">3B+</div>
+                        <div class="stat-label">Daily Listeners</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">1909</div>
+                        <div class="stat-label">Nobel Prize Year (Marconi)</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <h3>Major Applications</h3>
+                <div class="applications-grid">
+                    <div class="application-card">
+                        <div class="application-icon">🎭</div>
+                        <div class="application-name">Broadcasting</div>
+                        <p>Entertainment, news, and information</p>
+                    </div>
+                    <div class="application-card">
+                        <div class="application-icon">🚨</div>
+                        <div class="application-name">Emergency Services</div>
+                        <p>Police, fire, and disaster response</p>
+                    </div>
+                    <div class="application-card">
+                        <div class="application-icon">✈️</div>
+                        <div class="application-name">Aviation</div>
+                        <p>Air traffic control and navigation</p>
+                    </div>
+                    <div class="application-card">
+                        <div class="application-icon">🚢</div>
+                        <div class="application-name">Maritime</div>
+                        <p>Ship communication and SOS signals</p>
+                    </div>
+                    <div class="application-card">
+                        <div class="application-icon">📱</div>
+                        <div class="application-name">Wireless</div>
+                        <p>Cellular and mobile communications</p>
+                    </div>
+                    <div class="application-card">
+                        <div class="application-icon">🛰️</div>
+                        <div class="application-name">Space</div>
+                        <p>Satellite communication and exploration</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <h3>Interesting Facts</h3>
+                <ul class="impact-list">
+                    <li>The first radio distress signal "CQD" was used in 1899, later replaced by "SOS"</li>
+                    <li>Marconi shared the 1909 Nobel Prize in Physics with Karl Ferdinand Braun</li>
+                    <li>The Titanic disaster (1912) demonstrated radio's importance for safety at sea</li>
+                    <li>During World War II, radio became crucial for military communications</li>
+                    <li>The first radio commercial aired in 1922, costing $50 for ten minutes</li>
+                    <li>Radio waves travel at the speed of light - 186,000 miles per second</li>
+                    <li>The term "broadcasting" was borrowed from agriculture, meaning "scattering seeds"</li>
+                </ul>
+            </div>
+            
+            <div class="info-section">
+                <h3>Key Radio Pioneers</h3>
+                <p>The development of radio involved numerous scientists, inventors, and engineers across different countries:</p>
+                
+                <ul class="impact-list">
+                    <li><strong>James Clerk Maxwell</strong> (1831-1879) - Theoretical foundation of electromagnetism</li>
+                    <li><strong>Heinrich Hertz</strong> (1857-1894) - First experimental proof of radio waves</li>
+                    <li><strong>Guglielmo Marconi</strong> (1874-1937) - Developed first practical radio communication system</li>
+                    <li><strong>Nikola Tesla</strong> (1856-1943) - Contributions to radio technology and wireless power</li>
+                    <li><strong>Reginald Fessenden</strong> (1866-1932) - First voice radio transmission</li>
+                    <li><strong>Lee de Forest</strong> (1873-1961) - Invented Audion vacuum tube, enabling amplification</li>
+                    <li><strong>Edwin Armstrong</strong> (1890-1954) - Developed FM radio and superheterodyne receiver</li>
+                </ul>
+                
+                <p>This international collaboration and competition drove rapid innovation in wireless communication, transforming radio from laboratory experiments to a technology that would connect the world, entertain millions, save countless lives, and pave the way for all modern wireless technologies.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h3>World Government Inventions Portal</h3>
+                <p>Documenting the 100 greatest inventions that transformed human civilization and shaped our modern world.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="CaseStudy.html">Home</a></li>
+                    <li><a href="Inventions.html">All Inventions</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Categories</h3>
+                <ul>
+                    <li><a href="category-communication.html">Communication</a></li>
+                    <li><a href="category-technology.html">Technology</a></li>
+                    <li><a href="category-19th-century.html">19th Century</a></li>
+                    <li><a href="category-electronics.html">Electronics</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container copyright">
+            <p>&copy; 2023 World Government. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Simple interaction for the timeline
+            const timelineItems = document.querySelectorAll('.timeline-item');
+            
+            timelineItems.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateX(5px)';
+                    this.style.transition = 'transform 0.3s ease';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateX(0)';
+                });
+            });
+            
+            // Interactive evolution cards
+            const evolutionCards = document.querySelectorAll('.evolution-card');
+            
+            evolutionCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.boxShadow = '0 8px 25px rgba(155, 89, 182, 0.2)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.boxShadow = '0 4px 15px rgba(0,0,0,0.1)';
+                });
+            });
+            
+            // Interactive stat cards
+            const statCards = document.querySelectorAll('.stat-card');
+            
+            statCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.05)';
+                    this.style.transition = 'transform 0.3s ease';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+            
+            // Interactive application cards
+            const applicationCards = document.querySelectorAll('.application-card');
+            
+            applicationCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.boxShadow = '0 8px 25px rgba(155, 89, 182, 0.2)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.boxShadow = '0 4px 15px rgba(0,0,0,0.1)';
+                });
+            });
+            
+            console.log('Radio detail page loaded');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airplane - World Government Inventions Portal</title>
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #1a2a6c, #2a4a7c);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            font-size: 1.5rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #4da0ff;
+        }
+        
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 1rem 0;
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .breadcrumb ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        .breadcrumb li {
+            margin-right: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .breadcrumb li:after {
+            content: ">";
+            margin-left: 0.5rem;
+            color: #777;
+        }
+        
+        .breadcrumb li:last-child:after {
+            content: "";
+        }
+        
+        .breadcrumb a {
+            color: #1a2a6c;
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Invention Detail */
+        .invention-detail {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .invention-media {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .invention-image {
+            height: 300px;
+            background: linear-gradient(135deg, #87CEEB, #4682B4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+            margin-top: 1.5rem;
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 4px;
+        }
+        
+        .invention-info {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .invention-title {
+            color: #1a2a6c;
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 0.5rem;
+        }
+        
+        .invention-meta {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .meta-label {
+            font-size: 0.8rem;
+            color: #666;
+            margin-bottom: 0.3rem;
+        }
+        
+        .meta-value {
+            font-weight: 500;
+            color: #1a2a6c;
+        }
+        
+        .invention-description {
+            margin-bottom: 2rem;
+        }
+        
+        .invention-description h3 {
+            color: #1a2a6c;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .invention-description p {
+            margin-bottom: 1rem;
+            color: #555;
+        }
+        
+        .impact-list {
+            list-style-type: none;
+            margin-left: 1rem;
+        }
+        
+        .impact-list li {
+            margin-bottom: 0.8rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        
+        .impact-list li:before {
+            content: "✈️";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        
+        /* Additional Info */
+        .additional-info {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3rem;
+        }
+        
+        .info-section {
+            margin-bottom: 2rem;
+        }
+        
+        .info-section h3 {
+            color: #1a2a6c;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            border-bottom: 1px solid #e9ecef;
+            padding-bottom: 0.5rem;
+        }
+        
+        .timeline {
+            position: relative;
+            margin-left: 1rem;
+        }
+        
+        .timeline:before {
+            content: "";
+            position: absolute;
+            left: -1rem;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #1a2a6c;
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+        }
+        
+        .timeline-item:before {
+            content: "";
+            position: absolute;
+            left: -1.5rem;
+            top: 0.3rem;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #1a2a6c;
+        }
+        
+        .timeline-year {
+            font-weight: bold;
+            color: #1a2a6c;
+        }
+        
+        /* Evolution Grid */
+        .evolution-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        
+        .evolution-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            border-top: 4px solid #87CEEB;
+            transition: transform 0.3s;
+        }
+        
+        .evolution-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .evolution-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .evolution-name {
+            font-weight: bold;
+            color: #1a2a6c;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Technical Specifications */
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .spec-card {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 6px;
+            border-left: 4px solid #4682B4;
+        }
+        
+        .spec-name {
+            font-weight: bold;
+            color: #1a2a6c;
+            margin-bottom: 0.3rem;
+        }
+        
+        .spec-value {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        /* Statistics Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .stat-card {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 6px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #1a2a6c;
+            margin-bottom: 0.3rem;
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        /* Applications Grid */
+        .applications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        
+        .application-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            border-top: 4px solid #87CEEB;
+            transition: transform 0.3s;
+        }
+        
+        .application-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .application-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .application-name {
+            font-weight: bold;
+            color: #1a2a6c;
+            margin-bottom: 0.5rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #1a2a6c;
+            color: white;
+            padding: 0.7rem 1.2rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.3s;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        .btn:hover {
+            background: #2a4a7c;
+        }
+        
+        /* Footer */
+        footer {
+            background: #1a2a6c;
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section ul li a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ccc;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+            }
+            
+            .invention-detail {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .invention-meta {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .evolution-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .specs-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .applications-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <!-- Placeholder for logo -->
+                <div style="width: 50px; height: 50px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+                    <span style="color: #1a2a6c; font-weight: bold;">WG</span>
+                </div>
+                <h1>World Government Inventions Portal</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="CaseStudy.html">Home</a></li>
+                    <li><a href="Inventions.html">All Inventions</a></li>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="signup.html">Sign Up</a></li>
+                    <li><a href="admin.html">Admin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <ul>
+                <li><a href="CaseStudy.html">Home</a></li>
+                <li><a href="Inventions.html">Inventions</a></li>
+                <li><span>Airplane</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Invention Detail -->
+        <div class="invention-detail">
+            <div class="invention-media">
+                <div class="invention-image">
+                    ✈️ Conquering the Skies
+                </div>
+                <div class="video-container">
+                    <iframe width="560" height="315" src="https://www.youtube.com/embed/mioZ3CQKoEg?si=vxEfT7ZyjpGODPP8" title="History of Aviation" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+            </div>
+            
+            <div class="invention-info">
+                <h1 class="invention-title">Airplane</h1>
+                
+                <div class="invention-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">Inventors</span>
+                        <span class="meta-value">Wright Brothers</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Country of Origin</span>
+                        <span class="meta-value">United States</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">First Flight</span>
+                        <span class="meta-value">December 17, 1903</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Category</span>
+                        <span class="meta-value">Transportation & Aviation</span>
+                    </div>
+                </div>
+                
+                <div class="invention-description">
+                    <h3>About This Aviation Revolution</h3>
+                    <p>The airplane is a powered, fixed-wing aircraft that is propelled forward by thrust from a jet engine or propeller. The Wright brothers, Orville and Wilbur Wright, are credited with inventing, building, and flying the world's first successful motor-operated airplane on December 17, 1903, in Kitty Hawk, North Carolina.</p>
+                    
+                    <p>Their breakthrough was not just creating a flying machine, but solving the fundamental problems of aircraft control through three-axis control (roll, pitch, and yaw), which remains the standard for fixed-wing aircraft today. This invention opened the skies to human travel and transformed global transportation forever.</p>
+                    
+                    <h3>Uses and Applications</h3>
+                    <ul class="impact-list">
+                        <li>Commercial air travel and passenger transportation</li>
+                        <li>Military aviation and defense operations</li>
+                        <li>Cargo and freight transportation</li>
+                        <li>Emergency medical services and air ambulances</li>
+                        <li>Search and rescue operations</li>
+                        <li>Aerial photography and surveying</li>
+                        <li>Agricultural crop dusting and monitoring</li>
+                        <li>Scientific research and atmospheric studies</li>
+                        <li>Recreational flying and aviation sports</li>
+                    </ul>
+                    
+                    <h3>Global Impact</h3>
+                    <p>The airplane has fundamentally transformed human civilization by shrinking the world, enabling rapid global travel, revolutionizing commerce and trade, creating new industries, and changing military strategy. It has made international travel accessible to millions, accelerated globalization, and created economic opportunities while connecting cultures and people across continents.</p>
+                </div>
+                
+                <a href="Inventions.html" class="btn">Back to All Inventions</a>
+            </div>
+        </div>
+        
+        <!-- Additional Information -->
+        <div class="additional-info">
+            <div class="info-section">
+                <h3>Historical Timeline</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-year">1903</div>
+                        <p>Wright Brothers make first controlled, sustained flight of a powered, heavier-than-air aircraft</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1909</div>
+                        <p>Louis Blériot makes first flight across the English Channel</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1914</div>
+                        <p>First scheduled commercial airline flight between St. Petersburg and Tampa, Florida</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1919</div>
+                        <p>First transatlantic flight by Alcock and Brown</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1927</div>
+                        <p>Charles Lindbergh completes first solo nonstop transatlantic flight</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1930s</div>
+                        <p>First modern airliners like the Douglas DC-3 revolutionize air travel</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1947</div>
+                        <p>Chuck Yeager breaks sound barrier in Bell X-1</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1952</div>
+                        <p>De Havilland Comet becomes first commercial jet airliner</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1969</div>
+                        <p>Boeing 747 jumbo jet makes first flight, making air travel accessible to masses</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1976</div>
+                        <p>Concorde begins supersonic passenger service</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2005</div>
+                        <p>Airbus A380, world's largest passenger airliner, makes first flight</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <h3>Evolution of Aircraft Technology</h3>
+                <div class="evolution-grid">
+                    <div class="evolution-card">
+                        <div class="evolution-icon">🪶</div>
+                        <div class="evolution-name">Early Pioneers</div>
+                        <p>Wright Flyer and other early biplanes (1903-1910)</p>
+                    </div>
+                    <div class="evolution-card">
+                        <div class="evolution-icon">🛩️</div>
+                        <div class="evolution-name">Propeller Era</div>
+                        <p>DC-3 and other propeller aircraft (1930s-1950s)</p>
+                    </div>
+                    <div class="evolution-card">
+                        <div class="evolution-icon">✈️</div>
+                        <div class="evolution-name">Jet Age</div>
+                        <p>Boeing 707 and commercial jet travel (1950s-1970s)</p>
+                    </div>
+                    <div class="evolution-card">
+                        <div class="evolution-icon">🛫</div>
+                        <div class="evolution-name">Wide-body Era</div>
+                        <p>Boeing 747 and jumbo jets (1970s-1990s)</p>
+                    </div>
+                    <div class="evolution-card">
+                        <div class="evolution-icon">⚡</div>
+                        <div class="evolution-name">Supersonic</div>
+                        <p>Concorde and high-speed travel (1970s-2000s)</p>
+                    </div>
+                    <div class="evolution-card">
+                        <div class="evolution-icon">🤖</div>
+                        <div class="evolution-name">Modern Era</div>
+                        <p>Composite materials and advanced avionics (2000s-present)</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <h3>Technical Specifications</h3>
+                <div class="specs-grid">
+                    <div class="spec-card">
+                        <div class="spec-name">First Successful Aircraft</div>
+                        <div class="spec-value">Wright Flyer I (1903)</div>
+                    </div>
+                    <div class="spec-card">
+                        <div class="spec-name">First Flight Duration</div>
+                        <div class="spec-value">12 seconds, covering 120 feet (37 m)</div>
+                    </div>
+                    <div class="spec-card">
+                        <div class="spec-name">Key Innovation</div>
+                        <div class="spec-value">Three-axis control system (wing warping)</div>
+                    </div>
+                    <div class="spec-card">
+                        <div class="spec-name">Engine Power (Original)</div>
+                        <div class="spec-value">12 horsepower, 4-cylinder gasoline engine</div>
+                    </div>
+                    <div class="spec-card">
+                        <div class="spec-name">Materials Used</div>
+                        <div class="spec-value">Spruce wood, muslin fabric, and steel wires</div>
+                    </div>
+                    <div class="spec-card">
+                        <div class="spec-name">Modern Comparison</div>
+                        <div class="spec-value">A380 engines: 70,000+ horsepower each</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <h3>Aviation Statistics</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">4.5B+</div>
+                        <div class="stat-label">Passengers Annually</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">100K+</div>
+                        <div class="stat-label">Daily Flights</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">917 km/h</div>
+                        <div class="stat-label">Cruise Speed (Boeing 787)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">17K+</div>
+                        <div class="stat-label">Commercial Airports</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <h3>Major Applications</h3>
+                <div class="applications-grid">
+                    <div class="application-card">
+                        <div class="application-icon">👥</div>
+                        <div class="application-name">Commercial</div>
+                        <p>Passenger and cargo transportation</p>
+                    </div>
+                    <div class="application-card">
+                        <div class="application-icon">🛡️</div>
+                        <div class="application-name">Military</div>
+                        <p>Defense and combat operations</p>
+                    </div>
+                    <div class="application-card">
+                        <div class="application-icon">🚑</div>
+                        <div class="application-name">Medical</div>
+                        <p>Air ambulances and emergency transport</p>
+                    </div>
+                    <div class="application-card">
+                        <div class="application-icon">🔬</div>
+                        <div class="application-name">Research</div>
+                        <p>Scientific and atmospheric studies</p>
+                    </div>
+                    <div class="application-card">
+                        <div class="application-icon">📸</div>
+                        <div class="application-name">Aerial</div>
+                        <p>Photography and surveying</p>
+                    </div>
+                    <div class="application-card">
+                        <div class="application-icon">🌾</div>
+                        <div class="application-name">Agriculture</div>
+                        <p>Crop dusting and monitoring</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <h3>Interesting Facts</h3>
+                <ul class="impact-list">
+                    <li>The Wright Flyer's first flight covered less distance than the wingspan of a Boeing 747</li>
+                    <li>Orville and Wilbur Wright were bicycle mechanics before becoming aviation pioneers</li>
+                    <li>The world's busiest airport (Atlanta) handles over 100 million passengers annually</li>
+                    <li>Modern jet airliners are approximately 80% more fuel-efficient per passenger than early jets</li>
+                    <li>The Boeing 747 has flown over 3.5 billion people - equivalent to half the world's population</li>
+                    <li>Air travel is statistically safer than car travel per distance traveled</li>
+                    <li>The Concorde could fly from New York to London in under 3 hours</li>
+                </ul>
+            </div>
+            
+            <div class="info-section">
+                <h3>Key Aviation Pioneers</h3>
+                <p>The development of aviation involved numerous inventors, engineers, and pilots across different eras:</p>
+                
+                <ul class="impact-list">
+                    <li><strong>Wright Brothers</strong> (Orville 1871-1948, Wilbur 1867-1912) - First controlled, powered flight</li>
+                    <li><strong>Alberto Santos-Dumont</strong> (1873-1932) - European aviation pioneer and first public flight</li>
+                    <li><strong>Glenn Curtiss</strong> (1878-1930) - Developed seaplanes and founded aircraft manufacturing</li>
+                    <li><strong>Charles Lindbergh</strong> (1902-1974) - First solo nonstop transatlantic flight</li>
+                    <li><strong>Amelia Earhart</strong> (1897-1937) - Aviation pioneer and first female solo Atlantic crossing</li>
+                    <li><strong>Juan Trippe</strong> (1899-1981) - Founded Pan Am and pioneered international air travel</li>
+                    <li><strong>William Boeing</strong> (1881-1956) - Founded Boeing Company and revolutionized air transport</li>
+                    <li><strong>Donald Douglas</strong> (1892-1981) - Created the legendary DC series of airliners</li>
+                </ul>
+                
+                <p>This international collaboration and competition drove rapid innovation in aviation technology, safety, and efficiency, transforming the airplane from a dangerous novelty to the safest and most efficient mode of long-distance transportation, connecting humanity across continents and cultures.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h3>World Government Inventions Portal</h3>
+                <p>Documenting the 100 greatest inventions that transformed human civilization and shaped our modern world.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="CaseStudy.html">Home</a></li>
+                    <li><a href="Inventions.html">All Inventions</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Categories</h3>
+                <ul>
+                    <li><a href="category-transportation.html">Transportation</a></li>
+                    <li><a href="category-aviation.html">Aviation</a></li>
+                    <li><a href="category-20th-century.html">20th Century</a></li>
+                    <li><a href="category-technology.html">Technology</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container copyright">
+            <p>&copy; 2023 World Government. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Simple interaction for the timeline
+            const timelineItems = document.querySelectorAll('.timeline-item');
+            
+            timelineItems.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateX(5px)';
+                    this.style.transition = 'transform 0.3s ease';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateX(0)';
+                });
+            });
+            
+            // Interactive evolution cards
+            const evolutionCards = document.querySelectorAll('.evolution-card');
+            
+            evolutionCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.boxShadow = '0 8px 25px rgba(135, 206, 235, 0.2)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.boxShadow = '0 4px 15px rgba(0,0,0,0.1)';
+                });
+            });
+            
+            // Interactive stat cards
+            const statCards = document.querySelectorAll('.stat-card');
+            
+            statCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.05)';
+                    this.style.transition = 'transform 0.3s ease';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+            
+            // Interactive application cards
+            const applicationCards = document.querySelectorAll('.application-card');
+            
+            applicationCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.boxShadow = '0 8px 25px rgba(135, 206, 235, 0.2)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.boxShadow = '0 4px 15px rgba(0,0,0,0.1)';
+                });
+            });
+            
+            console.log('Airplane detail page loaded');
+        });
+    </script>
+</body>
+</html>

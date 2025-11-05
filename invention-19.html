@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camera - World Government Inventions Portal</title>
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #1a2a6c, #2a4a7c);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            font-size: 1.5rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #4da0ff;
+        }
+        
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 1rem 0;
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .breadcrumb ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        .breadcrumb li {
+            margin-right: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .breadcrumb li:after {
+            content: ">";
+            margin-left: 0.5rem;
+            color: #777;
+        }
+        
+        .breadcrumb li:last-child:after {
+            content: "";
+        }
+        
+        .breadcrumb a {
+            color: #1a2a6c;
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Invention Detail */
+        .invention-detail {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .invention-media {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .invention-image {
+            height: 300px;
+            background: linear-gradient(135deg, #8e44ad, #9b59b6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+            margin-top: 1.5rem;
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 4px;
+        }
+        
+        .invention-info {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .invention-title {
+            color: #1a2a6c;
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 0.5rem;
+        }
+        
+        .invention-meta {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .meta-label {
+            font-size: 0.8rem;
+            color: #666;
+            margin-bottom: 0.3rem;
+        }
+        
+        .meta-value {
+            font-weight: 500;
+            color: #1a2a6c;
+        }
+        
+        .invention-description {
+            margin-bottom: 2rem;
+        }
+        
+        .invention-description h3 {
+            color: #1a2a6c;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .invention-description p {
+            margin-bottom: 1rem;
+            color: #555;
+        }
+        
+        .impact-list {
+            list-style-type: none;
+            margin-left: 1rem;
+        }
+        
+        .impact-list li {
+            margin-bottom: 0.8rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        
+        .impact-list li:before {
+            content: "📷";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        
+        /* Additional Info */
+        .additional-info {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3rem;
+        }
+        
+        .info-section {
+            margin-bottom: 2rem;
+        }
+        
+        .info-section h3 {
+            color: #1a2a6c;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            border-bottom: 1px solid #e9ecef;
+            padding-bottom: 0.5rem;
+        }
+        
+        .timeline {
+            position: relative;
+            margin-left: 1rem;
+        }
+        
+        .timeline:before {
+            content: "";
+            position: absolute;
+            left: -1rem;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #1a2a6c;
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+        }
+        
+        .timeline-item:before {
+            content: "";
+            position: absolute;
+            left: -1.5rem;
+            top: 0.3rem;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #1a2a6c;
+        }
+        
+        .timeline-year {
+            font-weight: bold;
+            color: #1a2a6c;
+        }
+        
+        /* Evolution Grid */
+        .evolution-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        
+        .evolution-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            border-top: 4px solid #8e44ad;
+            transition: transform 0.3s;
+        }
+        
+        .evolution-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .evolution-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .evolution-name {
+            font-weight: bold;
+            color: #1a2a6c;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Technical Specifications */
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .spec-card {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 6px;
+            border-left: 4px solid #9b59b6;
+        }
+        
+        .spec-name {
+            font-weight: bold;
+            color: #1a2a6c;
+            margin-bottom: 0.3rem;
+        }
+        
+        .spec-value {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        /* Statistics Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .stat-card {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 6px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #1a2a6c;
+            margin-bottom: 0.3rem;
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        /* Applications Grid */
+        .applications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        
+        .application-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            border-top: 4px solid #8e44ad;
+            transition: transform 0.3s;
+        }
+        
+        .application-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .application-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .application-name {
+            font-weight: bold;
+            color: #1a2a6c;
+            margin-bottom: 0.5rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #1a2a6c;
+            color: white;
+            padding: 0.7rem 1.2rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.3s;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        .btn:hover {
+            background: #2a4a7c;
+        }
+        
+        /* Footer */
+        footer {
+            background: #1a2a6c;
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section ul li a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ccc;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+            }
+            
+            .invention-detail {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .invention-meta {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .evolution-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .specs-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .applications-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <!-- Placeholder for logo -->
+                <div style="width: 50px; height: 50px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+                    <span style="color: #1a2a6c; font-weight: bold;">WG</span>
+                </div>
+                <h1>World Government Inventions Portal</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="CaseStudy.html">Home</a></li>
+                    <li><a href="Inventions.html">All Inventions</a></li>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="signup.html">Sign Up</a></li>
+                    <li><a href="admin.html">Admin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <ul>
+                <li><a href="CaseStudy.html">Home</a></li>
+                <li><a href="Inventions.html">Inventions</a></li>
+                <li><span>Camera</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Invention Detail -->
+        <div class="invention-detail">
+            <div class="invention-media">
+                <div class="invention-image">
+                    📷 Capturing Moments in Time
+                </div>
+                <div class="video-container">
+                    <iframe width="560" height="315" src="https://www.youtube.com/embed/cvy7Qlp4A2k?si=E6te-Tx2nJoqJnCR" title="History of Photography" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+            </div>
+            
+            <div class="invention-info">
+                <h1 class="invention-title">Camera</h1>
+                
+                <div class="invention-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">Key Inventors</span>
+                        <span class="meta-value">Joseph Nicéphore Niépce, Louis Daguerre</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Country of Origin</span>
+                        <span class="meta-value">France</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">First Photograph</span>
+                        <span class="meta-value">1826</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Category</span>
+                        <span class="meta-value">Imaging & Communication</span>
+                    </div>
+                </div>
+                
+                <div class="invention-description">
+                    <h3>About This Visual Revolution</h3>
+                    <p>A camera is an optical instrument that captures still images or moving images (videos). It works by recording light patterns reflected or emitted from objects, typically through a lens onto a light-sensitive surface. The modern camera evolved from the camera obscura, a dark chamber with a small hole that projects an inverted image.</p>
+                    
+                    <p>The first permanent photograph was created by Joseph Nicéphore Niépce in 1826 using a process he called heliography. Louis Daguerre later improved the process with the daguerreotype, creating the first practical photographic process that made photography accessible to the public.</p>
+                    
+                    <h3>Uses and Applications</h3>
+                    <ul class="impact-list">
+                        <li>Personal photography and memory preservation</li>
+                        <li>Journalism and documentary photography</li>
+                        <li>Scientific research and microscopy</li>
+                        <li>Security and surveillance systems</li>
+                        <li>Medical imaging and diagnostics</li>
+                        <li>Entertainment and film production</li>
+                        <li>Advertising and commercial photography</li>
+                        <li>Astronomy and space exploration</li>
+                        <li>Social media and digital communication</li>
+                    </ul>
+                    
+                    <h3>Global Impact</h3>
+                    <p>The camera revolutionized how humans document, communicate, and perceive reality. It transformed art, journalism, science, and personal memory-keeping. Photography became a universal language, enabling visual communication across cultures and documenting historical events with unprecedented accuracy. The camera's evolution from bulky equipment to smartphone integration has made visual documentation accessible to billions, fundamentally changing how we share experiences and perceive our world.</p>
+                </div>
+                
+                <a href="Inventions.html" class="btn">Back to All Inventions</a>
+            </div>
+        </div>
+        
+        <!-- Additional Information -->
+        <div class="additional-info">
+            <div class="info-section">
+                <h3>Historical Timeline</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-year">5th Century BCE</div>
+                        <p>Chinese philosopher Mozi describes camera obscura principle</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1021 CE</div>
+                        <p>Ibn al-Haytham provides detailed description of camera obscura</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1685</div>
+                        <p>Johann Zahn designs first portable camera obscura</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1826</div>
+                        <p>Joseph Nicéphore Niépce creates first permanent photograph</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1839</div>
+                        <p>Louis Daguerre announces daguerreotype process</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1841</div>
+                        <p>William Henry Fox Talbot patents calotype process</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1888</div>
+                        <p>George Eastman introduces Kodak camera with roll film</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1900</div>
+                        <p>Brownie camera makes photography accessible to masses</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1925</div>
+                        <p>Leica introduces 35mm format to still photography</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1948</div>
+                        <p>Edwin Land introduces Polaroid instant camera</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1975</div>
+                        <p>Steven Sasson invents first digital camera at Kodak</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1986</div>
+                        <p>Fuji introduces first consumer digital camera</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1990s</div>
+                        <p>Digital cameras become commercially viable</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2000s</div>
+                        <p>Camera phones revolutionize personal photography</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <h3>Evolution of Camera Technology</h3>
+                <div class="evolution-grid">
+                    <div class="evolution-card">
+                        <div class="evolution-icon">🕳️</div>
+                        <div class="evolution-name">Camera Obscura</div>
+                        <p>Dark room with pinhole (ancient times)</p>
+                    </div>
+                    <div class="evolution-card">
+                        <div class="evolution-icon">🥈</div>
+                        <div class="evolution-name">Daguerreotype</div>
+                        <p>First practical photography (1839)</p>
+                    </div>
+                    <div class="evolution-card">
+                        <div class="evolution-icon">📸</div>
+                        <div class="evolution-name">Box Camera</div>
+                        <p>Kodak roll film system (1888)</p>
+                    </div>
+                    <div class="evolution-card">
+                        <div class="evolution-icon">🎞️</div>
+                        <div class="evolution-name">35mm Film</div>
+                        <p>Compact format revolution (1925)</p>
+                    </div>
+                    <div class="evolution-card">
+                        <div class="evolution-icon">🖼️</div>
+                        <div class="evolution-name">Instant Camera</div>
+                        <p>Polaroid instant prints (1948)</p>
+                    </div>
+                    <div class="evolution-card">
+                        <div class="evolution-icon">💾</div>
+                        <div class="evolution-name">Digital Camera</div>
+                        <p>Electronic image capture (1975)</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <h3>Technical Specifications</h3>
+                <div class="specs-grid">
+                    <div class="spec-card">
+                        <div class="spec-name">Early Processes</div>
+                        <div class="spec-value">Heliography, daguerreotype, calotype, wet plate</div>
+                    </div>
+                    <div class="spec-card">
+                        <div class="spec-name">Key Components</div>
+                        <div class="spec-value">Lens, shutter, image sensor/film, viewfinder</div>
+                    </div>
+                    <div class="spec-card">
+                        <div class="spec-name">First Digital Resolution</div>
+                        <div class="spec-value">0.01 megapixels (100×100 pixels) in 1975</div>
+                    </div>
+                    <div class="spec-card">
+                        <div class="spec-name">Modern Resolution</div>
+                        <div class="spec-value">12-100+ megapixels in consumer cameras</div>
+                    </div>
+                    <div class="spec-card">
+                        <div class="spec-name">Storage Evolution</div>
+                        <div class="spec-value">Glass plates → film rolls → memory cards → cloud</div>
+                    </div>
+                    <div class="spec-card">
+                        <div class="spec-name">Modern Features</div>
+                        <div class="spec-value">Auto-focus, image stabilization, AI processing, connectivity</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <h3>Camera Statistics</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">1.4T+</div>
+                        <div class="stat-label">Photos Taken Yearly</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">3.8B</div>
+                        <div class="stat-label">Camera Phone Users</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">92%</div>
+                        <div class="stat-label">Images from Phones</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">$40B+</div>
+                        <div class="stat-label">Camera Market Value</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <h3>Major Applications</h3>
+                <div class="applications-grid">
+                    <div class="application-card">
+                        <div class="application-icon">👨‍👩‍👧‍👦</div>
+                        <div class="application-name">Personal</div>
+                        <p>Family photos and memories</p>
+                    </div>
+                    <div class="application-card">
+                        <div class="application-icon">📰</div>
+                        <div class="application-name">Journalism</div>
+                        <p>Photojournalism and documentation</p>
+                    </div>
+                    <div class="application-card">
+                        <div class="application-icon">🔬</div>
+                        <div class="application-name">Science</div>
+                        <p>Research and microscopy</p>
+                    </div>
+                    <div class="application-card">
+                        <div class="application-icon">🎬</div>
+                        <div class="application-name">Entertainment</div>
+                        <p>Film and television production</p>
+                    </div>
+                    <div class="application-card">
+                        <div class="application-icon">🛡️</div>
+                        <div class="application-name">Security</div>
+                        <p>Surveillance and monitoring</p>
+                    </div>
+                    <div class="application-card">
+                        <div class="application-icon">🛰️</div>
+                        <div class="application-name">Space</div>
+                        <p>Astronomy and exploration</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <h3>Interesting Facts</h3>
+                <ul class="impact-list">
+                    <li>The first photograph required an 8-hour exposure time</li>
+                    <li>More photos were taken in 2020 than in the first 150 years of photography combined</li>
+                    <li>The most expensive photograph ever sold was "Rhein II" by Andreas Gursky for $4.3 million</li>
+                    <li>NASA's first digital camera weighed 8 pounds and had 0.01 megapixels</li>
+                    <li>The word "photography" comes from Greek words meaning "drawing with light"</li>
+                    <li>Before digital cameras, Kodak was the Google of photography, processing millions of film rolls daily</li>
+                    <li>The first color photograph was taken in 1861 using three separate black-and-white photos with filters</li>
+                </ul>
+            </div>
+            
+            <div class="info-section">
+                <h3>Key Camera Pioneers</h3>
+                <p>The development of photography involved numerous scientists, inventors, and entrepreneurs across different countries:</p>
+                
+                <ul class="impact-list">
+                    <li><strong>Joseph Nicéphore Niépce</strong> (1765-1833) - French inventor who created the first permanent photograph</li>
+                    <li><strong>Louis Daguerre</strong> (1787-1851) - French artist who developed the practical daguerreotype process</li>
+                    <li><strong>William Henry Fox Talbot</strong> (1800-1877) - English scientist who invented the calotype negative process</li>
+                    <li><strong>George Eastman</strong> (1854-1932) - American entrepreneur who founded Kodak and popularized photography</li>
+                    <li><strong>Oskar Barnack</strong> (1879-1936) - German engineer who developed the first 35mm camera for Leica</li>
+                    <li><strong>Edwin Land</strong> (1909-1991) - American scientist who invented instant photography with Polaroid</li>
+                    <li><strong>Steven Sasson</strong> (born 1950) - American engineer who invented the first digital camera at Kodak</li>
+                </ul>
+                
+                <p>This remarkable journey from chemical processes to digital imaging has fundamentally transformed how we document reality, share experiences, and preserve memories. The camera stands as one of humanity's most powerful tools for visual communication, artistic expression, and historical documentation.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h3>World Government Inventions Portal</h3>
+                <p>Documenting the 100 greatest inventions that transformed human civilization and shaped our modern world.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="CaseStudy.html">Home</a></li>
+                    <li><a href="Inventions.html">All Inventions</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Categories</h3>
+                <ul>
+                    <li><a href="category-photography.html">Photography</a></li>
+                    <li><a href="category-communication.html">Communication</a></li>
+                    <li><a href="category-19th-century.html">19th Century</a></li>
+                    <li><a href="category-technology.html">Technology</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container copyright">
+            <p>&copy; 2023 World Government. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Simple interaction for the timeline
+            const timelineItems = document.querySelectorAll('.timeline-item');
+            
+            timelineItems.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateX(5px)';
+                    this.style.transition = 'transform 0.3s ease';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateX(0)';
+                });
+            });
+            
+            // Interactive evolution cards
+            const evolutionCards = document.querySelectorAll('.evolution-card');
+            
+            evolutionCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.boxShadow = '0 8px 25px rgba(142, 68, 173, 0.2)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.boxShadow = '0 4px 15px rgba(0,0,0,0.1)';
+                });
+            });
+            
+            // Interactive stat cards
+            const statCards = document.querySelectorAll('.stat-card');
+            
+            statCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.05)';
+                    this.style.transition = 'transform 0.3s ease';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+            
+            // Interactive application cards
+            const applicationCards = document.querySelectorAll('.application-card');
+            
+            applicationCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.boxShadow = '0 8px 25px rgba(142, 68, 173, 0.2)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.boxShadow = '0 4px 15px rgba(0,0,0,0.1)';
+                });
+            });
+            
+            console.log('Camera detail page loaded');
+        });
+    </script>
+</body>
+</html>

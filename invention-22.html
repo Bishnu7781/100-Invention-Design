@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar Panel - World Government Inventions Portal</title>
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #1a2a6c, #2a4a7c);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            font-size: 1.5rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #4da0ff;
+        }
+        
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 1rem 0;
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .breadcrumb ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        .breadcrumb li {
+            margin-right: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .breadcrumb li:after {
+            content: ">";
+            margin-left: 0.5rem;
+            color: #777;
+        }
+        
+        .breadcrumb li:last-child:after {
+            content: "";
+        }
+        
+        .breadcrumb a {
+            color: #1a2a6c;
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Invention Detail */
+        .invention-detail {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .invention-media {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .invention-image {
+            height: 300px;
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+            margin-top: 1.5rem;
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 4px;
+        }
+        
+        .invention-info {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .invention-title {
+            color: #1a2a6c;
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 0.5rem;
+        }
+        
+        .invention-meta {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .meta-label {
+            font-size: 0.8rem;
+            color: #666;
+            margin-bottom: 0.3rem;
+        }
+        
+        .meta-value {
+            font-weight: 500;
+            color: #1a2a6c;
+        }
+        
+        .invention-description {
+            margin-bottom: 2rem;
+        }
+        
+        .invention-description h3 {
+            color: #1a2a6c;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .invention-description p {
+            margin-bottom: 1rem;
+            color: #555;
+        }
+        
+        .impact-list {
+            list-style-type: none;
+            margin-left: 1rem;
+        }
+        
+        .impact-list li {
+            margin-bottom: 0.8rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        
+        .impact-list li:before {
+            content: "☀️";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        
+        /* Additional Info */
+        .additional-info {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3rem;
+        }
+        
+        .info-section {
+            margin-bottom: 2rem;
+        }
+        
+        .info-section h3 {
+            color: #1a2a6c;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            border-bottom: 1px solid #e9ecef;
+            padding-bottom: 0.5rem;
+        }
+        
+        .timeline {
+            position: relative;
+            margin-left: 1rem;
+        }
+        
+        .timeline:before {
+            content: "";
+            position: absolute;
+            left: -1rem;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #1a2a6c;
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+        }
+        
+        .timeline-item:before {
+            content: "";
+            position: absolute;
+            left: -1.5rem;
+            top: 0.3rem;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #1a2a6c;
+        }
+        
+        .timeline-year {
+            font-weight: bold;
+            color: #1a2a6c;
+        }
+        
+        /* Evolution Grid */
+        .evolution-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        
+        .evolution-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            border-top: 4px solid #f39c12;
+            transition: transform 0.3s;
+        }
+        
+        .evolution-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .evolution-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .evolution-name {
+            font-weight: bold;
+            color: #1a2a6c;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Technical Specifications */
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .spec-card {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 6px;
+            border-left: 4px solid #e67e22;
+        }
+        
+        .spec-name {
+            font-weight: bold;
+            color: #1a2a6c;
+            margin-bottom: 0.3rem;
+        }
+        
+        .spec-value {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        /* Statistics Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .stat-card {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 6px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #1a2a6c;
+            margin-bottom: 0.3rem;
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        /* Applications Grid */
+        .applications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        
+        .application-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            border-top: 4px solid #f39c12;
+            transition: transform 0.3s;
+        }
+        
+        .application-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .application-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .application-name {
+            font-weight: bold;
+            color: #1a2a6c;
+            margin-bottom: 0.5rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #1a2a6c;
+            color: white;
+            padding: 0.7rem 1.2rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.3s;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        .btn:hover {
+            background: #2a4a7c;
+        }
+        
+        /* Footer */
+        footer {
+            background: #1a2a6c;
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section ul li a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ccc;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+            }
+            
+            .invention-detail {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .invention-meta {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .evolution-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .specs-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .applications-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <!-- Placeholder for logo -->
+                <div style="width: 50px; height: 50px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+                    <span style="color: #1a2a6c; font-weight: bold;">WG</span>
+                </div>
+                <h1>World Government Inventions Portal</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="CaseStudy.html">Home</a></li>
+                    <li><a href="Inventions.html">All Inventions</a></li>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="signup.html">Sign Up</a></li>
+                    <li><a href="admin.html">Admin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <ul>
+                <li><a href="CaseStudy.html">Home</a></li>
+                <li><a href="Inventions.html">Inventions</a></li>
+                <li><span>Solar Panel</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Invention Detail -->
+        <div class="invention-detail">
+            <div class="invention-media">
+                <div class="invention-image">
+                    ☀️ Harnessing the Power of the Sun
+                </div>
+                <div class="video-container">
+                    <iframe width="560" height="315" src="https://www.youtube.com/embed/Yxt72aDjFgY?si=VpOylmIxc59MKToW" title="History of Solar Panels" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+            </div>
+            
+            <div class="invention-info">
+                <h1 class="invention-title">Solar Panel</h1>
+                
+                <div class="invention-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">Key Inventors</span>
+                        <span class="meta-value">Russell Ohl, Calvin Fuller, Gerald Pearson</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Country of Origin</span>
+                        <span class="meta-value">United States</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">First Practical</span>
+                        <span class="meta-value">1954</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Category</span>
+                        <span class="meta-value">Renewable Energy & Technology</span>
+                    </div>
+                </div>
+                
+                <div class="invention-description">
+                    <h3>About This Energy Revolution</h3>
+                    <p>A solar panel is a device that converts sunlight into electricity using photovoltaic cells made of semiconductor materials. When sunlight strikes these cells, it knocks electrons loose from their atoms, generating an electric current through the photovoltaic effect.</p>
+                    
+                    <p>The modern silicon solar cell was invented in 1954 at Bell Laboratories by Calvin Fuller, Gerald Pearson, and Daryl Chapin, building on earlier discoveries of the photovoltaic effect. Their breakthrough created the first practical solar cell capable of converting enough sunlight into electricity to power everyday electrical equipment.</p>
+                    
+                    <h3>Uses and Applications</h3>
+                    <ul class="impact-list">
+                        <li>Residential and commercial electricity generation</li>
+                        <li>Solar farms and utility-scale power plants</li>
+                        <li>Remote power for telecommunications and monitoring</li>
+                        <li>Spacecraft and satellite power systems</li>
+                        <li>Portable solar chargers and devices</li>
+                        <li>Solar-powered water pumping and irrigation</li>
+                        <li>Electric vehicle charging stations</li>
+                        <li>Emergency and disaster relief power</li>
+                        <li>Off-grid living and rural electrification</li>
+                    </ul>
+                    
+                    <h3>Global Impact</h3>
+                    <p>Solar panels have revolutionized energy production by providing a clean, renewable alternative to fossil fuels. They've enabled energy independence, reduced carbon emissions, and brought electricity to remote areas. The dramatic cost reduction of solar technology has made it the fastest-growing energy source worldwide, playing a crucial role in combating climate change and creating a sustainable energy future.</p>
+                </div>
+                
+                <a href="Inventions.html" class="btn">Back to All Inventions</a>
+            </div>
+        </div>
+        
+        <!-- Additional Information -->
+        <div class="additional-info">
+            <div class="info-section">
+                <h3>Historical Timeline</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-year">1839</div>
+                        <p>Edmond Becquerel discovers photovoltaic effect in electrolytic cells</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1873</div>
+                        <p>Willoughby Smith discovers photoconductivity in selenium</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1883</div>
+                        <p>Charles Fritts creates first selenium solar cells with 1% efficiency</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1905</div>
+                        <p>Albert Einstein explains photoelectric effect, winning 1921 Nobel Prize</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1940</div>
+                        <p>Russell Ohl discovers silicon p-n junction and photovoltaic effect</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1954</div>
+                        <p>Bell Labs creates first practical silicon solar cell with 6% efficiency</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1958</div>
+                        <p>Vanguard I becomes first satellite powered by solar cells</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1970s</div>
+                        <p>Oil crisis spurs solar research; efficiency reaches 15%</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1980s</div>
+                        <p>First megawatt-scale solar farm built in California</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1990s</div>
+                        <p>Thin-film and building-integrated photovoltaics developed</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2000s</div>
+                        <p>Germany's feed-in tariffs spark global solar boom</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2010s</div>
+                        <p>Solar becomes cheaper than fossil fuels in many regions</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2020s</div>
+                        <p>Perovskite and tandem cells push efficiency over 25%</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <h3>Evolution of Solar Technology</h3>
+                <div class="evolution-grid">
+                    <div class="evolution-card">
+                        <div class="evolution-icon">⚗️</div>
+                        <div class="evolution-name">Selenium Cells</div>
+                        <p>First photovoltaic devices (1883)</p>
+                    </div>
+                    <div class="evolution-card">
+                        <div class="evolution-icon">💎</div>
+                        <div class="evolution-name">Silicon Cells</div>
+                        <p>First practical solar cells (1954)</p>
+                    </div>
+                    <div class="evolution-card">
+                        <div class="evolution-icon">🛰️</div>
+                        <div class="evolution-name">Space Applications</div>
+                        <p>Satellite power systems (1958)</p>
+                    </div>
+                    <div class="evolution-card">
+                        <div class="evolution-icon">🏠</div>
+                        <div class="evolution-name">Residential Use</div>
+                        <p>Rooftop installations (1970s)</p>
+                    </div>
+                    <div class="evolution-card">
+                        <div class="evolution-icon">🌐</div>
+                        <div class="evolution-name">Utility Scale</div>
+                        <p>Large solar farms (1980s)</p>
+                    </div>
+                    <div class="evolution-card">
+                        <div class="evolution-icon">🔬</div>
+                        <div class="evolution-name">Next Generation</div>
+                        <p>Perovskite and tandem cells (2020s)</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <h3>Technical Specifications</h3>
+                <div class="specs-grid">
+                    <div class="spec-card">
+                        <div class="spec-name">Early Efficiency</div>
+                        <div class="spec-value">1% (selenium cells, 1883) to 6% (first silicon, 1954)</div>
+                    </div>
+                    <div class="spec-card">
+                        <div class="spec-name">Modern Efficiency</div>
+                        <div class="spec-value">15-22% (commercial panels), over 47% (lab multi-junction)</div>
+                    </div>
+                    <div class="spec-card">
+                        <div class="spec-name">Key Materials</div>
+                        <div class="spec-value">Silicon (mono/polycrystalline), thin-film (CdTe, CIGS), perovskites</div>
+                    </div>
+                    <div class="spec-card">
+                        <div class="spec-name">Lifespan</div>
+                        <div class="spec-value">25-30 years with 80%+ original output</div>
+                    </div>
+                    <div class="spec-card">
+                        <div class="spec-name">Power Output</div>
+                        <div class="spec-value">250-400W per typical residential panel</div>
+                    </div>
+                    <div class="spec-card">
+                        <div class="spec-name">Cost Reduction</div>
+                        <div class="spec-value">99% price drop since 1977 ($76.67/W to <$0.20/W)</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <h3>Solar Energy Statistics</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">1TW+</div>
+                        <div class="stat-label">Global Solar Capacity</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">99%</div>
+                        <div class="stat-label">Cost Reduction Since 1977</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">3.4%</div>
+                        <div class="stat-label">Global Electricity from Solar</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">$200B+</div>
+                        <div class="stat-label">Annual Investment</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <h3>Major Applications</h3>
+                <div class="applications-grid">
+                    <div class="application-card">
+                        <div class="application-icon">🏠</div>
+                        <div class="application-name">Residential</div>
+                        <p>Rooftop solar for homes</p>
+                    </div>
+                    <div class="application-card">
+                        <div class="application-icon">🏢</div>
+                        <div class="application-name">Commercial</div>
+                        <p>Business and industrial power</p>
+                    </div>
+                    <div class="application-card">
+                        <div class="application-icon">🌾</div>
+                        <div class="application-name">Agriculture</div>
+                        <p>Solar pumping and farm operations</p>
+                    </div>
+                    <div class="application-card">
+                        <div class="application-icon">🛰️</div>
+                        <div class="application-name">Space</div>
+                        <p>Satellite and spacecraft power</p>
+                    </div>
+                    <div class="application-card">
+                        <div class="application-icon">🔋</div>
+                        <div class="application-name">Transport</div>
+                        <p>EV charging and solar vehicles</p>
+                    </div>
+                    <div class="application-card">
+                        <div class="application-icon">🏥</div>
+                        <div class="application-name">Emergency</div>
+                        <p>Disaster relief and remote power</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <h3>Interesting Facts</h3>
+                <ul class="impact-list">
+                    <li>The first solar cells cost $286 per watt in 1956; today they cost under $0.20 per watt</li>
+                    <li>More solar energy strikes the Earth in one hour than humanity uses in an entire year</li>
+                    <li>Solar panels produce electricity for 25+ years with minimal maintenance</li>
+                    <li>The International Space Station has an acre of solar panels generating 120 kilowatts</li>
+                    <li>China manufactures over 70% of the world's solar panels</li>
+                    <li>Solar is now the cheapest electricity in history according to the International Energy Agency</li>
+                    <li>The first solar-powered calculator was introduced in 1978 and revolutionized portable electronics</li>
+                </ul>
+            </div>
+            
+            <div class="info-section">
+                <h3>Key Solar Pioneers</h3>
+                <p>The development of solar technology involved numerous scientists, engineers, and innovators across centuries:</p>
+                
+                <ul class="impact-list">
+                    <li><strong>Edmond Becquerel</strong> (1820-1891) - French physicist who discovered photovoltaic effect</li>
+                    <li><strong>Willoughby Smith</strong> (1828-1891) - English electrical engineer who discovered selenium's photoconductivity</li>
+                    <li><strong>Charles Fritts</strong> (1850-1903) - American inventor who built first solar cells</li>
+                    <li><strong>Albert Einstein</strong> (1879-1955) - German physicist who explained photoelectric effect</li>
+                    <li><strong>Russell Ohl</strong> (1898-1987) - American engineer who discovered silicon p-n junction</li>
+                    <li><strong>Calvin Fuller</strong> (1902-1994) - American chemist who co-invented practical solar cell</li>
+                    <li><strong>Gerald Pearson</strong> (1905-1987) - American physicist who co-invented practical solar cell</li>
+                    <li><strong>Daryl Chapin</strong> (1906-1995) - American engineer who co-invented practical solar cell</li>
+                </ul>
+                
+                <p>This remarkable journey from scientific curiosity to global energy solution represents one of humanity's most important technological transitions. Solar panels have evolved from expensive space technology to the world's cheapest energy source, offering a clean, sustainable path forward for global energy needs while combating climate change.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h3>World Government Inventions Portal</h3>
+                <p>Documenting the 100 greatest inventions and discoveries that transformed human civilization and shaped our modern world.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="CaseStudy.html">Home</a></li>
+                    <li><a href="Inventions.html">All Inventions</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Categories</h3>
+                <ul>
+                    <li><a href="category-energy.html">Energy Technology</a></li>
+                    <li><a href="category-environment.html">Environmental Solutions</a></li>
+                    <li><a href="category-20th-century.html">20th Century</a></li>
+                    <li><a href="category-sustainability.html">Sustainability</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container copyright">
+            <p>&copy; 2023 World Government. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Simple interaction for the timeline
+            const timelineItems = document.querySelectorAll('.timeline-item');
+            
+            timelineItems.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateX(5px)';
+                    this.style.transition = 'transform 0.3s ease';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateX(0)';
+                });
+            });
+            
+            // Interactive evolution cards
+            const evolutionCards = document.querySelectorAll('.evolution-card');
+            
+            evolutionCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.boxShadow = '0 8px 25px rgba(243, 156, 18, 0.2)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.boxShadow = '0 4px 15px rgba(0,0,0,0.1)';
+                });
+            });
+            
+            // Interactive stat cards
+            const statCards = document.querySelectorAll('.stat-card');
+            
+            statCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.05)';
+                    this.style.transition = 'transform 0.3s ease';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+            
+            // Interactive application cards
+            const applicationCards = document.querySelectorAll('.application-card');
+            
+            applicationCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.boxShadow = '0 8px 25px rgba(243, 156, 18, 0.2)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.boxShadow = '0 4px 15px rgba(0,0,0,0.1)';
+                });
+            });
+            
+            console.log('Solar Panel detail page loaded');
+        });
+    </script>
+</body>
+</html>

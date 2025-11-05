@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100 Greatest Inventions | World Government</title>
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #1a2a6c, #2a4a7c);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 50px;
+            margin-right: 15px;
+        }
+        
+        .logo h1 {
+            font-size: 1.5rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #4da0ff;
+        }
+        
+        /* Page Header */
+        .page-header {
+            background: url('https://images.unsplash.com/photo-1535223289827-42f1e9919769?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            margin-bottom: 2rem;
+        }
+        
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+        }
+        
+        .page-header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Filters and Search */
+        .filters-section {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .search-box {
+            display: flex;
+            margin-bottom: 1.5rem;
+        }
+        
+        .search-box input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 4px 0 0 4px;
+            font-size: 1rem;
+        }
+        
+        .search-box button {
+            background: #1a2a6c;
+            color: white;
+            border: none;
+            padding: 0 1.5rem;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .search-box button:hover {
+            background: #2a4a7c;
+        }
+        
+        .filter-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .filter-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .filter-group select {
+            width: 100%;
+            padding: 0.7rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        /* Inventions Grid */
+        .inventions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .invention-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .invention-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-image {
+            height: 180px;
+            background-color: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-weight: bold;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .card-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        .image-placeholder {
+            color: #666;
+            font-size: 1rem;
+            text-align: center;
+            padding: 1rem;
+        }
+        
+        .card-content {
+            padding: 1.5rem;
+        }
+        
+        .card-content h3 {
+            margin-bottom: 0.5rem;
+            color: #1a2a6c;
+        }
+        
+        .card-content p {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: #888;
+            margin-bottom: 1rem;
+        }
+        
+        .card-category {
+            display: inline-block;
+            background: #e9ecef;
+            color: #495057;
+            padding: 0.3rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #1a2a6c;
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.3s;
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background: #2a4a7c;
+        }
+        
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 3rem;
+        }
+        
+        .pagination button {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 0.7rem 1rem;
+            margin: 0 0.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .pagination button:hover {
+            background: #f8f9fa;
+        }
+        
+        .pagination button.active {
+            background: #1a2a6c;
+            color: white;
+            border-color: #1a2a6c;
+        }
+        
+        /* Footer */
+        footer {
+            background: #1a2a6c;
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section ul li a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ccc;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+            }
+            
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .page-header p {
+                font-size: 1rem;
+            }
+            
+            .filter-controls {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <!-- Placeholder for logo -->
+                <div style="width: 50px; height: 50px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+                    <span style="color: #1a2a6c; font-weight: bold;">WG</span>
+                </div>
+                <h1>World Government Inventions Portal</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="CaseStudy.html">Home</a></li>
+                    <li><a href="Inventions.html" style="color: #4da0ff;">All Inventions</a></li>
+                    <li><a href="Login.html">Login</a></li>
+                    <li><a href="signup.html">Sign Up</a></li>
+                    <li><a href="admin.html">Admin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="page-header-content">
+            <h1>100 Greatest Inventions That Changed The World</h1>
+            <p>Explore the revolutionary inventions that transformed human civilization and shaped our modern world</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Filters and Search -->
+        <section class="filters-section">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search inventions by name, creator, or description...">
+                <button id="searchBtn">Search</button>
+            </div>
+            <div class="filter-controls">
+                <div class="filter-group">
+                    <label for="categoryFilter">Filter by Category</label>
+                    <select id="categoryFilter">
+                        <option value="all">All Categories</option>
+                        <option value="technology">Technology</option>
+                        <option value="medicine">Medicine</option>
+                        <option value="transportation">Transportation</option>
+                        <option value="communication">Communication</option>
+                        <option value="energy">Energy</option>
+                        <option value="agriculture">Agriculture</option>
+                        <option value="manufacturing">Manufacturing</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="centuryFilter">Filter by Century</label>
+                    <select id="centuryFilter">
+                        <option value="all">All Centuries</option>
+                        <option value="ancient">Ancient Times</option>
+                        <option value="15th">15th Century</option>
+                        <option value="16th">16th Century</option>
+                        <option value="17th">17th Century</option>
+                        <option value="18th">18th Century</option>
+                        <option value="19th">19th Century</option>
+                        <option value="20th">20th Century</option>
+                        <option value="21st">21st Century</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="sortBy">Sort By</label>
+                    <select id="sortBy">
+                        <option value="name">Name (A-Z)</option>
+                        <option value="name-desc">Name (Z-A)</option>
+                        <option value="year">Year (Oldest First)</option>
+                        <option value="year-desc">Year (Newest First)</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Inventions Grid -->
+        <section class="inventions-grid" id="inventionsContainer">
+            <!-- Invention cards will be dynamically inserted here -->
+        </section>
+
+        <!-- Pagination -->
+        <div class="pagination" id="pagination">
+            <!-- Pagination buttons will be dynamically inserted here -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h3>World Government Inventions Portal</h3>
+                <p>Documenting the 100 greatest inventions that transformed human civilization and shaped our modern world.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="inventions.html">All Inventions</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Categories</h3>
+                <ul>
+                    <li><a href="category-technology.html">Technology</a></li>
+                    <li><a href="category-medicine.html">Medicine</a></li>
+                    <li><a href="category-transportation.html">Transportation</a></li>
+                    <li><a href="category-communication.html">Communication</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container copyright">
+            <p>&copy; 2023 World Government. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Sample data for 100 inventions - NOW WITH IMAGE SUPPORT
+        const inventions = [
+            { 
+                id: 1, 
+                name: "Printing Press", 
+                creator: "Johannes Gutenberg", 
+                country: "Germany", 
+                year: "1440", 
+                category: "technology", 
+                description: "Revolutionized the spread of information and knowledge across the world.",
+                image: "https://imgs.search.brave.com/OcEvU_a1TUBU0qOzHTYqKHxsywWZHYxYA8hGmBzKhlw/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9wbHVz/LnVuc3BsYXNoLmNv/bS9wcmVtaXVtX3Bo/b3RvLTE2ODIxNDU0/OTc2NzktZTkzNDA4/OTVkZjA5P2ZtPWpw/ZyZxPTYwJnc9MzAw/MCZpeGxpYj1yYi00/LjEuMCZpeGlkPU0z/d3hNakEzZkRCOE1I/eHpaV0Z5WTJoOE9Y/eDhjSEpwYm5ScGJt/Y2xNakJ3Y21WemMz/eGxibnd3Zkh3d2ZI/eDhNQT09" 
+            },
+            { 
+                id: 2, 
+                name: "Internet", 
+                creator: "Multiple Contributors", 
+                country: "USA/Global", 
+                year: "1960s", 
+                category: "technology", 
+                description: "Global network connecting billions of devices and transforming communication.",
+                image: "https://imgs.search.brave.com/jF_FESa6EhYiZH-_fr0k6TLFkLjLPBIkLtLbdgUE37I/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9jZG4u/cGl4YWJheS5jb20v/cGhvdG8vMjAyMC8x/MC8wMy8xMi8zMi9j/b21wdXRlci01NjIz/Mzk4XzY0MC5qcGc" 
+            },
+            { 
+                id: 3, 
+                name: "Electricity", 
+                creator: "Multiple Contributors", 
+                country: "Global", 
+                year: "Ancient", 
+                category: "energy", 
+                description: "Fundamental force harnessed to power modern civilization.",
+                image: "https://imgs.search.brave.com/iwlAPk9ydeY9aJUc8RCAfo013qOeBr_kg2CJL7I6pKQ/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvMTQ3/MzI5NzY4NC92ZWN0/b3IvZWxlY3RyaWNp/dHktcHlsb25zLmpw/Zz9zPTYxMng2MTIm/dz0wJms9MjAmYz1Z/TEpPMnNZWFdTRWVs/elhXUm1qRVNOcVha/dm5QdEtCemp6ZGNv/b0owOExNPQ" 
+            },
+            { 
+                id: 4, 
+                name: "Wheel", 
+                creator: "Unknown", 
+                country: "Mesopotamia", 
+                year: "3500 BCE", 
+                category: "transportation", 
+                description: "One of the most fundamental inventions that enabled transportation and machinery.",
+                image: "https://imgs.search.brave.com/l6CgUxagYqEbVVHqvmMlz_mlVggVbrclb70CrDYvqnM/rs:fit:0:180:1:0/g:ce/aHR0cHM6Ly90NC5m/dGNkbi5uZXQvanBn/LzE1LzI5LzQ0Lzk3/LzM2MF9GXzE1Mjk0/NDk3MDJfTnBHU3l1/OFdxRTdGYmYwTU9L/Q3g2NWdZTUUzajBC/eEEuanBn" 
+            },
+            { 
+                id: 5, 
+                name: "Telephone", 
+                creator: "Alexander Graham Bell", 
+                country: "Scotland/USA", 
+                year: "1876", 
+                category: "communication", 
+                description: "Revolutionized long-distance communication.",
+                image: "https://imgs.search.brave.com/jJ0Zy36PDb7thQ8elErdJDJzDgGsKBtcFRgZNlrmbUk/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9jZG4u/cGl4YWJheS5jb20v/cGhvdG8vMjAxOC8w/OC8wOS8xMC80Ni90/ZWxlcGhvbmUtMzU5/NDIwNl82NDAuanBn" 
+            },
+            { 
+                id: 6, 
+                name: "Light Bulb", 
+                creator: "Thomas Edison", 
+                country: "USA", 
+                year: "1879", 
+                category: "energy", 
+                description: "Provided safe and efficient artificial lighting.",
+                image: "https://imgs.search.brave.com/SkmOa74Wb7Rc5seXziEpwHT9JiiPZevQ6P56gR7AKG8/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9jZG4u/cGl4YWJheS5jb20v/cGhvdG8vMjAxNi8x/Mi8wMS8xMy8xMC9s/aWdodGJ1bGItMTg3/NTI0N182NDAuanBn" 
+            },
+            { 
+                id: 7, 
+                name: "Penicillin", 
+                creator: "Alexander Fleming", 
+                country: "Scotland", 
+                year: "1928", 
+                category: "medicine", 
+                description: "First widely used antibiotic that saved millions of lives.",
+                image: "https://imgs.search.brave.com/dhy6ietkRpKkwKsc171eYSIJqETzI_iqk2TPgzDOg3E/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly91cGxv/YWQud2lraW1lZGlh/Lm9yZy93aWtpcGVk/aWEvY29tbW9ucy8x/LzEyL0dsYXNzX3Bo/aWFsX29mX0JyaXRp/c2hfU3RhbmRhcmRf/cGVuaWNpbGxpbixf/TG9uZG9uLF9Fbmds/YW5kLF9XZWxsY29t/ZV9MMDA1OTU3My5q/cGc" 
+            },
+            { 
+                id: 8, 
+                name: "Steam Engine", 
+                creator: "James Watt", 
+                country: "Scotland", 
+                year: "1765", 
+                category: "energy", 
+                description: "Powered the Industrial Revolution and transformed transportation.",
+                image: "https://imgs.search.brave.com/PzSIJEID5N_vodLlMFcsYSoFB8y7VlQAGouvHwnsoIc/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90NC5m/dGNkbi5uZXQvanBn/LzEyLzk0LzA1LzIx/LzM2MF9GXzEyOTQw/NTIxNzhfWU9RTmJi/SGhoc0lQM3N2cGJr/cXh0aklwczUwM3Ja/cEIuanBn" 
+            },
+            { 
+                id: 9, 
+                name: "Computer", 
+                creator: "Multiple Contributors", 
+                country: "Global", 
+                year: "1940s", 
+                category: "technology", 
+                description: "Revolutionized data processing and automation.",
+                image: "https://imgs.search.brave.com/bwZv3Zw1SSwDSIOAJJlxMESX_-hFYUUg8xetd8jGR6g/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvMTA1/OTYxMDE4NC92ZWN0/b3IvY29tcHV0ZXIt/dHJhc2guanBnP3M9/NjEyeDYxMiZ3PTAm/az0yMCZjPWFkdkkw/RG5mYUpTb21fY3ph/ZU1iUXpHZ28xa29O/ckJsa19FcWsycXgy/YU09" 
+            },
+            { 
+                id: 10, 
+                name: "Automobile", 
+                creator: "Karl Benz", 
+                country: "Germany", 
+                year: "1886", 
+                category: "transportation", 
+                description: "Transformed personal transportation and shaped modern cities.",
+                image: "https://imgs.search.brave.com/-il2WuOsyEp34Gjd68qfl6QXD_lMWt4gXZTylFAm91w/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS5pc3RvY2twaG90/by5jb20vaWQvMTEy/NDcyODc0My9waG90/by9hdXRvbW9iaWxl/LWZhY3Rvcnktd2Vs/ZGluZy1hc3NlbWJs/ZS1saW5lLmpwZz9z/PTYxMng2MTImdz0w/Jms9MjAmYz05Q2VW/TFNzY1pqa2h4UTF3/Z2J1b2N3RTdVQXRp/Wl92R29Lb1MzSFA3/ckhJPQ" 
+            },
+            { 
+                id: 11, 
+                name: "Airplane", 
+                creator: "Wright Brothers", 
+                country: "USA", 
+                year: "1903", 
+                category: "transportation", 
+                description: "Made rapid long-distance travel possible.",
+                image: "https://imgs.search.brave.com/8WbKu-YxwMe9_Szs82EdOv1sY8APKbx7qWf1JXaxIo4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvMTU3/OTE1MDQxL3Bob3Rv/L2FpcnBsYW5lLXRh/a2luZy1vZmYuanBn/P3M9NjEyeDYxMiZ3/PTAmaz0yMCZjPVZ1/NUhIOXFXaWtSWFlw/bHhYdVJ3U1NNUTNU/QVhXTE1DU0VtNXVJ/bGdtZmc9" 
+            },
+            { 
+                id: 12, 
+                name: "Vaccination", 
+                creator: "Edward Jenner", 
+                country: "England", 
+                year: "1796", 
+                category: "medicine", 
+                description: "One of medicine's greatest achievements in preventing diseases.",
+                image: "https://imgs.search.brave.com/V3XwyfjwjrCfowZzosHIixE4yef_kFLAuIB--FjGv0I/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90NC5m/dGNkbi5uZXQvanBn/LzA0LzI3LzgzLzk1/LzM2MF9GXzQyNzgz/OTU3NV9GUXRjaHkx/c2VFVGZyQU52TzNi/SFk3V2FaVWJRdVly/ei5qcGc" 
+            },
+            { 
+                id: 13, 
+                name: "Radio", 
+                creator: "Guglielmo Marconi", 
+                country: "Italy", 
+                year: "1895", 
+                category: "communication", 
+                description: "Enabled wireless communication over long distances.",
+                image: "https://imgs.search.brave.com/PczW-vBnwosfO5CSqMMBqa2CQtJuN7xEPjploQK-6j0/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS5pc3RvY2twaG90/by5jb20vaWQvOTA1/Mzc5MTYwL3Bob3Rv/L2xpc3RlbmluZy1y/YWRpby53ZWJwP2E9/MSZiPTEmcz02MTJ4/NjEyJnc9MCZrPTIw/JmM9bWc5Wi1pR3Zf/UlhCWkFMRGNnakY5/WGZSMlV4Qng3bG5k/MmxDbEM0YU5Ydz0" 
+            },
+            { 
+                id: 14, 
+                name: "Television", 
+                creator: "Philo Farnsworth", 
+                country: "USA", 
+                year: "1927", 
+                category: "communication", 
+                description: "Transformed entertainment and information dissemination.",
+                image: "https://imgs.search.brave.com/wJ7VN008EIPVizZ6oftepBTK8rBIkn9FjvDNYNX9Vgo/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/c2h1dHRlcnN0b2Nr/LmNvbS9pbWFnZS1w/aG90by9yb3dzLW9s/ZC10dnMtZmlyc3Qt/dGVsZXZpc2lvbnMt/MjYwbnctMTA4MjAz/NTkzMS5qcGc" 
+            },
+            { 
+                id: 15, 
+                name: "Paper", 
+                creator: "Cai Lun", 
+                country: "China", 
+                year: "105 CE", 
+                category: "technology", 
+                description: "Revolutionized recording and dissemination of information.",
+                image: "https://imgs.search.brave.com/473w-Z3WYdGQkWcnJ3urGOC0EsM7tm0CTSoyPbe_DpE/rs:fit:0:180:1:0/g:ce/aHR0cHM6Ly90My5m/dGNkbi5uZXQvanBn/LzE2LzgxLzYzLzgy/LzM2MF9GXzE2ODE2/MzgyMTFfVTN6VUZa/anlIaFRrdWJ5UWRz/aTM0M0s5bnlZbjd6/NGIuanBn" 
+            },
+            { 
+                id: 16, 
+                name: "Compass", 
+                creator: "Chinese", 
+                country: "China", 
+                year: "200 BCE", 
+                category: "navigation", 
+                description: "Enabled accurate navigation and exploration.",
+                image: "https://imgs.search.brave.com/wVWKiuNjnQaOzcl2Dc1sYVQh73r5kMsn704l8azRTU4/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvMTgy/OTI2MDQ5L3Bob3Rv/L2JsdWUtY29tcGFz/cy1oaWdoLWtleS5q/cGc_cz02MTJ4NjEy/Jnc9MCZrPTIwJmM9/Q0FGSDRNYjRHZFZv/N2ljQUJrbVBGVVNn/cE1WMHZocWlHQzlw/TzlsbVVGVT0" 
+            },
+            { 
+                id: 17, 
+                name: "Clock", 
+                creator: "Multiple Contributors", 
+                country: "Global", 
+                year: "1300s", 
+                category: "technology", 
+                description: "Standardized time measurement and scheduling.",
+                image: "https://imgs.search.brave.com/d9yN70mWhq9b0NAfDE3S3m7C82aS7BRPDw7LZZT5_Gg/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9jbG9j/ay1za3ktZmFjZS1i/cmlnaHQtdGltZS1w/YXNzaW5nLTkzMjk2/ODU1LmpwZw" 
+            },
+            { 
+                id: 18, 
+                name: "Refrigeration", 
+                creator: "William Cullen", 
+                country: "Scotland", 
+                year: "1748", 
+                category: "technology", 
+                description: "Preserved food and transformed nutrition and health.",
+                image: "https://imgs.search.brave.com/KxktF2cMMzWXbAznXgyEnEuWu6mwP6DScn-LPzE47xY/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS5pc3RvY2twaG90/by5jb20vaWQvMTIw/MzIwMjk0My9waG90/by9yZWZyaWdlcmF0/b3Itc2lkZS1ieS1z/aWRlLW9uLWtpdGNo/ZW4tZmxvb3ItYmx1/ZS13YWxsLWJhY2tn/cm91bmQtY29weS1z/cGFjZS0zZC1pbGx1/c3RyYXRpb24uanBn/P3M9NjEyeDYxMiZ3/PTAmaz0yMCZjPUdJ/TUZ2REpyb2RtRTZS/ZVBERklLNFJFdV9i/cjd1b1hmY0lmRzdy/bGI3S0U9" 
+            },
+            { 
+                id: 19, 
+                name: "Camera", 
+                creator: "Joseph Nicéphore Niépce", 
+                country: "France", 
+                year: "1816", 
+                category: "technology", 
+                description: "Captured and preserved visual moments in time.",
+                image: "https://imgs.search.brave.com/lrtL5IKxS-sWhqfVMb4KCirD-ChXFkj7pkO5oh9Rru0/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9jZG4u/bW9zLmNtcy5mdXR1/cmVjZG4ubmV0L25L/dWVKZzJBOFZKcUdn/UjVKeFo5a0EuanBn" 
+            },
+            { 
+                id: 20, 
+                name: "X-ray", 
+                creator: "Wilhelm Röntgen", 
+                country: "Germany", 
+                year: "1895", 
+                category: "medicine", 
+                description: "Revolutionized medical diagnosis without surgery.",
+                image: "https://imgs.search.brave.com/4c-DkDjAJuMSmVvYFKVrYi6By2Yhjd2vp00JyKKdR_k/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/aG9wa2luc21lZGlj/aW5lLm9yZy8tL21l/ZGlhL2ltYWdlcy9o/ZWFsdGgvMl8tdHJl/YXRtZW50L3JhZGlv/bG9neS94cmF5LWZv/ci1leHRyZW1pdGll/cy1oZXJvLmpwZz9o/PTUwMCZpYXI9MCZt/aD01MDAmbXc9MTMw/MCZ3PTEyOTcmaGFz/aD01NjgxMDhBN0Y0/QzEyODVCMEM5RTBE/NTFBRkIzMDU0Mw" 
+            },
+            { 
+                id: 21, 
+                name: "DNA Structure", 
+                creator: "Watson & Crick", 
+                country: "UK/USA", 
+                year: "1953", 
+                category: "science", 
+                description: "Discovery of the double helix structure of DNA.",
+                image: "https://imgs.search.brave.com/VjyoqD2lRRc3k7gFiM2GVYjKkGRJH7pFoohsAejgy04/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pbWcu/ZnJlZXBpay5jb20v/cHJlbWl1bS12ZWN0/b3IvZG5hLWdlbmV0/aWMtc3RydWN0dXJl/LWZyb20tZG90LWNv/bm5lY3QtbGluZS1w/b2x5Z29uLWJhY2tn/cm91bmQtY29uY2Vw/dC1iaW90ZWNobm9s/b2d5LWJpb2xvZ3kt/c2NpZW50aWZpY18z/MTk0OS0yMTc4Lmpw/Zz9zZW10PWFpc19o/eWJyaWQmdz03NDAm/cT04MA" 
+            },
+            { 
+                id: 22, 
+                name: "Solar Panel", 
+                creator: "Multiple Contributors", 
+                country: "Global", 
+                year: "1954", 
+                category: "energy", 
+                description: "Harnessed solar energy for electricity generation.",
+                image: "https://imgs.search.brave.com/yiwg22tEYoZ_DQyTqK3p9RAPnpjqXLo-Cb2Z238dKpY/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pLnBp/bmltZy5jb20vb3Jp/Z2luYWxzL2QwLzgw/L2NjL2QwODBjY2Fk/ODk2YTliNDc1Zjll/NmQ5ZDYxZmViYWJi/LmpwZw" 
+            },
+            { 
+                id: 23, 
+                name: "Microscope", 
+                creator: "Zacharias Janssen", 
+                country: "Netherlands", 
+                year: "1590", 
+                category: "science", 
+                description: "Revealed the microscopic world and advanced biology.",
+                image: "https://imgs.search.brave.com/pr_-tUAphbfibsLMYZ44K36dnuf3GpIbb9t9OVO_mDI/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvMTQw/MTcxNzc2Ni9waG90/by9jbG9zZS11cC1v/Zi1taWNyb3Njb3Bl/LWxlbnNlcy5qcGc_/cz02MTJ4NjEyJnc9/MCZrPTIwJmM9NUZE/VG1xLV9VYUxVVWFV/ZWh5eGUtUXhCRW9O/T29IenJFSW1VODhU/SFBlRT0" 
+            },
+            { 
+                id: 24, 
+                name: "Telescope", 
+                creator: "Hans Lippershey", 
+                country: "Netherlands", 
+                year: "1608", 
+                category: "science", 
+                description: "Expanded our understanding of the universe.",
+                image: "https://imgs.search.brave.com/QIMlR4SN0sv_2uzMamlwmsqHqsAwAJMIBmRVo0C-P8A/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pbWcu/ZnJlZXBpay5jb20v/cHJlbWl1bS1waG90/by90ZWxlc2NvcGUt/dHJpcG9kLXBvaW50/aW5nLXN0YXJyeS1u/aWdodC1za3lfOTg0/NjcyLTI1MDQuanBn/P3NlbXQ9YWlzX2h5/YnJpZCZ3PTc0MCZx/PTgw" 
+            },
+            { 
+                id: 25, 
+                name: "Plastic", 
+                creator: "Leo Baekeland", 
+                country: "Belgium", 
+                year: "1907", 
+                category: "manufacturing", 
+                description: "Versatile material that transformed manufacturing.",
+                image: "https://imgs.search.brave.com/DCpx2wBidKQuNWACtOht36325D7zQCpGwtU5lzVuyvA/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS5pc3RvY2twaG90/by5jb20vaWQvMTY5/MjExMzY3NC9waG90/by9jbG9zZS11cC1v/Zi1wbGFzdGljLXJl/Y3ljbGluZy1zeW1i/b2wtbnVtYmVyLTEt/cGV0LmpwZz9zPTYx/Mng2MTImdz0wJms9/MjAmYz1BcGlsbC02/ZW1mODBJbGk4cGZ3/WnRRbGZkVzlPbVlr/S1JIaEVOc0JrWGJJ/PQ" 
+            },
+            { 
+                id: 26, 
+                name: "Antibiotics", 
+                creator: "Alexander Fleming", 
+                country: "Scotland", 
+                year: "1928", 
+                category: "medicine", 
+                description: "Revolutionized treatment of bacterial infections.",
+                image: "https://imgs.search.brave.com/AbdcVkP5pR-geD8Nm0GHnQsWgWDcCTA4My_jBjUdn5s/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90My5m/dGNkbi5uZXQvanBn/LzAwLzg2LzEzLzY0/LzM2MF9GXzg2MTM2/NDg0X0lHTzUxUlZY/YnduY3A3RThRdkJ1/ckw2dFdnblJkRXNt/LmpwZw" 
+            },
+            { 
+                id: 27, 
+                name: "Semiconductor", 
+                creator: "Multiple Contributors", 
+                country: "Global", 
+                year: "1947", 
+                category: "technology", 
+                description: "Foundation of modern electronics and computing.",
+                image: "https://imgs.search.brave.com/359HsE9Y_ZpWuJVclly8IHzVF3xE4q9P42wXweHfiqg/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tZWRp/YS5pc3RvY2twaG90/by5jb20vaWQvMTIw/NzcwMDg3My92ZWN0/b3IvZWxlY3RyaWNh/bC1ib2FyZHMtaXNv/bWV0cmljLWhhcmR3/YXJlLWl0ZW1zLWNv/bXB1dGVyLXBvd2Vy/LWRpb2Rlcy1zZW1p/Y29uZHVjdG9ycy1h/bmQtc21hbGwuanBn/P2I9MSZzPTYxMng2/MTImdz0wJms9MjAm/Yz1VQ2pXSGdtVnph/NUVqaUhUaEFGekt3/X2lYdTl5emZtcUJZ/LVdEaXJQcjdZPQ" 
+            },
+            { 
+                id: 28, 
+                name: "Laser", 
+                creator: "Theodore Maiman", 
+                country: "USA", 
+                year: "1960", 
+                category: "technology", 
+                description: "Precise light source with countless applications.",
+                image: "https://imgs.search.brave.com/9DFGKhGvh-2QhHXcCo4Oj4gPU2vceshfq5sSHGopO6A/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly91cGxv/YWQud2lraW1lZGlh/Lm9yZy93aWtpcGVk/aWEvY29tbW9ucy85/Lzk5L0xhc2VyX29w/dGlxdWUuanBn" 
+            },
+            { 
+                id: 29, 
+                name: "GPS", 
+                creator: "US Department of Defense", 
+                country: "USA", 
+                year: "1978", 
+                category: "navigation", 
+                description: "Global positioning system for accurate navigation.",
+                image: "https://imgs.search.brave.com/adfkfzlk73OsCAYIubI_XmJuTLKH3MY5eBJRd_Xnfug/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pbWcu/ZnJlZXBpay5jb20v/cHJlbWl1bS12ZWN0/b3IvZ3BzLXNpZ25h/bHNfMjQ5MDgtNDU5/NzkuanBnP3NlbXQ9/YWlzX2h5YnJpZCZ3/PTc0MCZxPTgw" 
+            },
+            { 
+                id: 30, 
+                name: "Smartphone", 
+                creator: "Multiple Contributors", 
+                country: "Global", 
+                year: "1992", 
+                category: "communication", 
+                description: "Combined communication, computing, and internet access.",
+                image: "https://imgs.search.brave.com/WfCPosLWCzl--72ueb73gnblelkhtAzfXlD4SLrglHo/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/Y25ldC5jb20vYS9p/bWcvcmVzaXplL2Fm/ZjcwZTRjNWE2Y2U0/YWRjZDllNTAyNWJh/ZTU3MWFhMzJlOTc0/OWMvaHViLzIwMjUv/MDEvMjkvNzRmNDlm/ZWQtNTM5ZS00YThm/LWEwZDItMjI5NGQ5/ZDdmYmExL3NhbXN1/bmctZ2FsYXh5LXMy/NS04NzM1LmpwZz9h/dXRvPXdlYnAmaGVp/Z2h0PTUwMA" 
+            }
+        ];
+
+        // Add remaining inventions with placeholder images
+        for (let i = 31; i <= 100; i++) {
+            inventions.push({
+                id: i,
+                name: `Invention ${i}`,
+                creator: "Various Inventors",
+                country: "Various Countries",
+                year: `${Math.floor(Math.random() * 100) + 1900}`,
+                category: ["technology", "medicine", "transportation", "communication", "energy", "agriculture", "manufacturing"][Math.floor(Math.random() * 7)],
+                description: "This invention significantly changed the world and impacted human civilization in profound ways.",
+                image: `images/invention-${i}.jpg` // You can add specific images for each invention
+            });
+        }
+
+        // Pagination variables
+        let currentPage = 1;
+        const itemsPerPage = 9;
+        let filteredInventions = [...inventions];
+
+        // DOM elements
+        const inventionsContainer = document.getElementById('inventionsContainer');
+        const paginationContainer = document.getElementById('pagination');
+        const searchInput = document.getElementById('searchInput');
+        const searchBtn = document.getElementById('searchBtn');
+        const categoryFilter = document.getElementById('categoryFilter');
+        const centuryFilter = document.getElementById('centuryFilter');
+        const sortBy = document.getElementById('sortBy');
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            displayInventions();
+            setupPagination();
+            
+            // Add event listeners
+            searchBtn.addEventListener('click', applyFilters);
+            searchInput.addEventListener('keyup', function(event) {
+                if (event.key === 'Enter') {
+                    applyFilters();
+                }
+            });
+            categoryFilter.addEventListener('change', applyFilters);
+            centuryFilter.addEventListener('change', applyFilters);
+            sortBy.addEventListener('change', applyFilters);
+        });
+
+        // Apply filters and search
+        function applyFilters() {
+            const searchTerm = searchInput.value.toLowerCase();
+            const category = categoryFilter.value;
+            const century = centuryFilter.value;
+            const sortOption = sortBy.value;
+            
+            // Filter inventions
+            filteredInventions = inventions.filter(invention => {
+                const matchesSearch = invention.name.toLowerCase().includes(searchTerm) ||
+                                     invention.creator.toLowerCase().includes(searchTerm) ||
+                                     invention.description.toLowerCase().includes(searchTerm);
+                
+                const matchesCategory = category === 'all' || invention.category === category;
+                
+                // Simple century matching (in a real app, this would be more sophisticated)
+                let matchesCentury = true;
+                if (century !== 'all') {
+                    if (century === 'ancient') {
+                        matchesCentury = parseInt(invention.year) < 1000 || isNaN(parseInt(invention.year));
+                    } else {
+                        // This is a simplified century matching
+                        matchesCentury = invention.year.includes(century.replace('th', '').replace('st', ''));
+                    }
+                }
+                
+                return matchesSearch && matchesCategory && matchesCentury;
+            });
+            
+            // Sort inventions
+            sortInventions(sortOption);
+            
+            // Reset to first page
+            currentPage = 1;
+            
+            // Update display
+            displayInventions();
+            setupPagination();
+        }
+
+        // Sort inventions based on selected option
+        function sortInventions(sortOption) {
+            switch(sortOption) {
+                case 'name':
+                    filteredInventions.sort((a, b) => a.name.localeCompare(b.name));
+                    break;
+                case 'name-desc':
+                    filteredInventions.sort((a, b) => b.name.localeCompare(a.name));
+                    break;
+                case 'year':
+                    filteredInventions.sort((a, b) => {
+                        // Extract year numbers for comparison
+                        const yearA = extractYear(a.year);
+                        const yearB = extractYear(b.year);
+                        return yearA - yearB;
+                    });
+                    break;
+                case 'year-desc':
+                    filteredInventions.sort((a, b) => {
+                        const yearA = extractYear(a.year);
+                        const yearB = extractYear(b.year);
+                        return yearB - yearA;
+                    });
+                    break;
+            }
+        }
+
+        // Helper function to extract year from various formats
+        function extractYear(yearString) {
+            // Extract numbers from year string
+            const matches = yearString.match(/\d+/g);
+            if (matches && matches.length > 0) {
+                return parseInt(matches[0]);
+            }
+            // For BCE dates or other formats, return a very small number
+            if (yearString.includes('BCE')) {
+                return -parseInt(yearString.match(/\d+/)[0]);
+            }
+            // Default for unknown formats
+            return 0;
+        }
+
+        // Display inventions for current page
+        function displayInventions() {
+            inventionsContainer.innerHTML = '';
+            
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const inventionsToShow = filteredInventions.slice(startIndex, endIndex);
+            
+            if (inventionsToShow.length === 0) {
+                inventionsContainer.innerHTML = '<p style="grid-column: 1 / -1; text-align: center; padding: 2rem;">No inventions found matching your criteria.</p>';
+                return;
+            }
+            
+            inventionsToShow.forEach(invention => {
+                const card = document.createElement('div');
+                card.className = 'invention-card';
+                
+                // Create image HTML - if image exists, use it, otherwise show placeholder
+                const imageHTML = invention.image ? 
+                    `<img src="${invention.image}" alt="${invention.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">` :
+                    '';
+                
+                card.innerHTML = `
+                    <div class="card-image">
+                        ${imageHTML}
+                        <div class="image-placeholder" style="${invention.image ? 'display: none;' : ''}">
+                            ${invention.name}
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <span class="card-category">${invention.category}</span>
+                        <h3>${invention.name}</h3>
+                        <p>${invention.description}</p>
+                        <div class="card-meta">
+                            <span>${invention.creator}</span>
+                            <span>${invention.country}</span>
+                        </div>
+                        <div class="card-meta">
+                            <span>Year: ${invention.year}</span>
+                        </div>
+                        <a href="invention-${invention.id}.html" class="btn">View Details</a>
+                    </div>
+                `;
+                inventionsContainer.appendChild(card);
+            });
+        }
+
+        // Setup pagination buttons
+        function setupPagination() {
+            paginationContainer.innerHTML = '';
+            
+            const pageCount = Math.ceil(filteredInventions.length / itemsPerPage);
+            
+            if (pageCount <= 1) return;
+            
+            // Previous button
+            const prevButton = document.createElement('button');
+            prevButton.innerHTML = '&laquo;';
+            prevButton.disabled = currentPage === 1;
+            prevButton.addEventListener('click', () => {
+                if (currentPage > 1) {
+                    currentPage--;
+                    displayInventions();
+                    setupPagination();
+                }
+            });
+            paginationContainer.appendChild(prevButton);
+            
+            // Page buttons
+            for (let i = 1; i <= pageCount; i++) {
+                const pageButton = document.createElement('button');
+                pageButton.textContent = i;
+                pageButton.className = currentPage === i ? 'active' : '';
+                pageButton.addEventListener('click', () => {
+                    currentPage = i;
+                    displayInventions();
+                    setupPagination();
+                });
+                paginationContainer.appendChild(pageButton);
+            }
+            
+            // Next button
+            const nextButton = document.createElement('button');
+            nextButton.innerHTML = '&raquo;';
+            nextButton.disabled = currentPage === pageCount;
+            nextButton.addEventListener('click', () => {
+                if (currentPage < pageCount) {
+                    currentPage++;
+                    displayInventions();
+                    setupPagination();
+                }
+            });
+            paginationContainer.appendChild(nextButton);
+        }
+    </script>
+</body>
+</html>

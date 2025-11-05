@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vaccination - World Government Inventions Portal</title>
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #1a2a6c, #2a4a7c);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            font-size: 1.5rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #4da0ff;
+        }
+        
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 1rem 0;
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .breadcrumb ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        .breadcrumb li {
+            margin-right: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .breadcrumb li:after {
+            content: ">";
+            margin-left: 0.5rem;
+            color: #777;
+        }
+        
+        .breadcrumb li:last-child:after {
+            content: "";
+        }
+        
+        .breadcrumb a {
+            color: #1a2a6c;
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Invention Detail */
+        .invention-detail {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .invention-media {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .invention-image {
+            height: 300px;
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+            margin-top: 1.5rem;
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 4px;
+        }
+        
+        .invention-info {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .invention-title {
+            color: #1a2a6c;
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 0.5rem;
+        }
+        
+        .invention-meta {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .meta-label {
+            font-size: 0.8rem;
+            color: #666;
+            margin-bottom: 0.3rem;
+        }
+        
+        .meta-value {
+            font-weight: 500;
+            color: #1a2a6c;
+        }
+        
+        .invention-description {
+            margin-bottom: 2rem;
+        }
+        
+        .invention-description h3 {
+            color: #1a2a6c;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .invention-description p {
+            margin-bottom: 1rem;
+            color: #555;
+        }
+        
+        .impact-list {
+            list-style-type: none;
+            margin-left: 1rem;
+        }
+        
+        .impact-list li {
+            margin-bottom: 0.8rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        
+        .impact-list li:before {
+            content: "💉";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        
+        /* Additional Info */
+        .additional-info {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3rem;
+        }
+        
+        .info-section {
+            margin-bottom: 2rem;
+        }
+        
+        .info-section h3 {
+            color: #1a2a6c;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            border-bottom: 1px solid #e9ecef;
+            padding-bottom: 0.5rem;
+        }
+        
+        .timeline {
+            position: relative;
+            margin-left: 1rem;
+        }
+        
+        .timeline:before {
+            content: "";
+            position: absolute;
+            left: -1rem;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #1a2a6c;
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+        }
+        
+        .timeline-item:before {
+            content: "";
+            position: absolute;
+            left: -1.5rem;
+            top: 0.3rem;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #1a2a6c;
+        }
+        
+        .timeline-year {
+            font-weight: bold;
+            color: #1a2a6c;
+        }
+        
+        /* Evolution Grid */
+        .evolution-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        
+        .evolution-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            border-top: 4px solid #27ae60;
+            transition: transform 0.3s;
+        }
+        
+        .evolution-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .evolution-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .evolution-name {
+            font-weight: bold;
+            color: #1a2a6c;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Technical Specifications */
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .spec-card {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 6px;
+            border-left: 4px solid #2ecc71;
+        }
+        
+        .spec-name {
+            font-weight: bold;
+            color: #1a2a6c;
+            margin-bottom: 0.3rem;
+        }
+        
+        .spec-value {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        /* Statistics Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .stat-card {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 6px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #1a2a6c;
+            margin-bottom: 0.3rem;
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        /* Applications Grid */
+        .applications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        
+        .application-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            border-top: 4px solid #27ae60;
+            transition: transform 0.3s;
+        }
+        
+        .application-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .application-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .application-name {
+            font-weight: bold;
+            color: #1a2a6c;
+            margin-bottom: 0.5rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #1a2a6c;
+            color: white;
+            padding: 0.7rem 1.2rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.3s;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        .btn:hover {
+            background: #2a4a7c;
+        }
+        
+        /* Footer */
+        footer {
+            background: #1a2a6c;
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section ul li a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ccc;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+            }
+            
+            .invention-detail {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .invention-meta {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .evolution-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .specs-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .applications-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <!-- Placeholder for logo -->
+                <div style="width: 50px; height: 50px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+                    <span style="color: #1a2a6c; font-weight: bold;">WG</span>
+                </div>
+                <h1>World Government Inventions Portal</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="CaseStudy.html">Home</a></li>
+                    <li><a href="Inventions.html">All Inventions</a></li>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="signup.html">Sign Up</a></li>
+                    <li><a href="admin.html">Admin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <ul>
+                <li><a href="CaseStudy.html">Home</a></li>
+                <li><a href="Inventions.html">Inventions</a></li>
+                <li><span>Vaccination</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Invention Detail -->
+        <div class="invention-detail">
+            <div class="invention-media">
+                <div class="invention-image">
+                    💉 The Shield of Humanity
+                </div>
+                <div class="video-container">
+                    <iframe width="560" height="315" src="https://www.youtube.com/embed/4SKmAlQtAj8" title="History of Vaccination" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+            </div>
+            
+            <div class="invention-info">
+                <h1 class="invention-title">Vaccination</h1>
+                
+                <div class="invention-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">Pioneer</span>
+                        <span class="meta-value">Edward Jenner</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Country of Origin</span>
+                        <span class="meta-value">England</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Year Developed</span>
+                        <span class="meta-value">1796</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Category</span>
+                        <span class="meta-value">Medicine & Public Health</span>
+                    </div>
+                </div>
+                
+                <div class="invention-description">
+                    <h3>About This Medical Breakthrough</h3>
+                    <p>Vaccination is a biological preparation that provides active acquired immunity to a particular infectious disease. It typically contains an agent that resembles a disease-causing microorganism and is often made from weakened or killed forms of the microbe, its toxins, or one of its surface proteins.</p>
+                    
+                    <p>Edward Jenner is considered the father of vaccinology after his 1796 demonstration that inoculation with cowpox could protect against smallpox. The term "vaccine" derives from the Latin word for cow (vacca), recognizing Jenner's use of cowpox virus. This discovery laid the foundation for modern immunology and preventive medicine.</p>
+                    
+                    <h3>Uses and Applications</h3>
+                    <ul class="impact-list">
+                        <li>Prevention of infectious diseases in children and adults</li>
+                        <li>Eradication of deadly diseases like smallpox</li>
+                        <li>Control of pandemic outbreaks</li>
+                        <li>Protection for travelers against regional diseases</li>
+                        <li>Workplace health and safety programs</li>
+                        <li>Military personnel protection</li>
+                        <li>Animal health and veterinary medicine</li>
+                        <li>Public health emergency preparedness</li>
+                        <li>Global health security initiatives</li>
+                    </ul>
+                    
+                    <h3>Global Impact</h3>
+                    <p>Vaccination represents one of the most successful public health interventions in history, saving hundreds of millions of lives and preventing countless disabilities. It has led to the eradication of smallpox, near-elimination of polio, and dramatic reductions in diseases like measles, tetanus, and diphtheria. Vaccines have increased life expectancy worldwide and remain essential tools for global health security.</p>
+                </div>
+                
+                <a href="Inventions.html" class="btn">Back to All Inventions</a>
+            </div>
+        </div>
+        
+        <!-- Additional Information -->
+        <div class="additional-info">
+            <div class="info-section">
+                <h3>Historical Timeline</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-year">1796</div>
+                        <p>Edward Jenner performs first vaccination using cowpox to protect against smallpox</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1798</div>
+                        <p>Jenner publishes his findings on vaccination, introducing the concept to medical science</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1885</div>
+                        <p>Louis Pasteur develops the first rabies vaccine</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1921</div>
+                        <p>First vaccine for tuberculosis (BCG) developed</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1923</div>
+                        <p>Diphtheria vaccine introduced</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1955</div>
+                        <p>Jonas Salk's polio vaccine declared safe and effective</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1963</div>
+                        <p>Measles vaccine licensed in the United States</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1977</div>
+                        <p>Last natural case of smallpox recorded, marking effective eradication</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1980</div>
+                        <p>World Health Organization declares smallpox eradicated globally</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2006</div>
+                        <p>First HPV vaccine approved for cervical cancer prevention</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2020</div>
+                        <p>Multiple COVID-19 vaccines developed in record time using mRNA technology</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <h3>Evolution of Vaccine Technology</h3>
+                <div class="evolution-grid">
+                    <div class="evolution-card">
+                        <div class="evolution-icon">🐄</div>
+                        <div class="evolution-name">Live Attenuated</div>
+                        <p>Weakened live viruses (smallpox, measles, MMR)</p>
+                    </div>
+                    <div class="evolution-card">
+                        <div class="evolution-icon">💀</div>
+                        <div class="evolution-name">Inactivated</div>
+                        <p>Killed pathogens (polio, hepatitis A, rabies)</p>
+                    </div>
+                    <div class="evolution-card">
+                        <div class="evolution-icon">🧬</div>
+                        <div class="evolution-name">Subunit/Recombinant</div>
+                        <p>Specific protein pieces (HPV, hepatitis B)</p>
+                    </div>
+                    <div class="evolution-card">
+                        <div class="evolution-icon">🧪</div>
+                        <div class="evolution-name">Toxoid</div>
+                        <p>Inactivated toxins (tetanus, diphtheria)</p>
+                    </div>
+                    <div class="evolution-card">
+                        <div class="evolution-icon">🔬</div>
+                        <div class="evolution-name">mRNA</div>
+                        <p>Genetic instructions (COVID-19 vaccines)</p>
+                    </div>
+                    <div class="evolution-card">
+                        <div class="evolution-icon">🦠</div>
+                        <div class="evolution-name">Viral Vector</div>
+                        <p>Modified viruses as delivery systems</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <h3>Technical Specifications</h3>
+                <div class="specs-grid">
+                    <div class="spec-card">
+                        <div class="spec-name">First Successful Vaccine</div>
+                        <div class="spec-value">Smallpox vaccine using cowpox virus</div>
+                    </div>
+                    <div class="spec-card">
+                        <div class="spec-name">Mechanism of Action</div>
+                        <div class="spec-value">Stimulates immune system to produce antibodies and memory cells</div>
+                    </div>
+                    <div class="spec-card">
+                        <div class="spec-name">Key Innovation</div>
+                        <div class="spec-value">Cross-protection using related but less dangerous pathogen</div>
+                    </div>
+                    <div class="spec-card">
+                        <div class="spec-name">Administration Methods</div>
+                        <div class="spec-value">Injection (intramuscular, subcutaneous), oral, nasal spray</div>
+                    </div>
+                    <div class="spec-card">
+                        <div class="spec-name">Storage Requirements</div>
+                        <div class="spec-value">Varies from room temperature to ultra-cold chain (-70°C)</div>
+                    </div>
+                    <div class="spec-card">
+                        <div class="spec-name">Development Timeline</div>
+                        <div class="spec-value">Traditional: 10-15 years, Emergency: 1-2 years (COVID-19)</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <h3>Vaccination Statistics</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">2-3M</div>
+                        <div class="stat-label">Deaths Prevented Yearly</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Smallpox Eradication</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">86%</div>
+                        <div class="stat-label">Global Infant DTP3 Coverage</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">20+</div>
+                        <div class="stat-label">Diseases Preventable</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <h3>Major Applications</h3>
+                <div class="applications-grid">
+                    <div class="application-card">
+                        <div class="application-icon">👶</div>
+                        <div class="application-name">Childhood Immunization</div>
+                        <p>Routine vaccination schedules for infants and children</p>
+                    </div>
+                    <div class="application-card">
+                        <div class="application-icon">🦠</div>
+                        <div class="application-name">Pandemic Control</div>
+                        <p>Rapid response to global disease outbreaks</p>
+                    </div>
+                    <div class="application-card">
+                        <div class="application-icon">✈️</div>
+                        <div class="application-name">Travel Medicine</div>
+                        <p>Protection against region-specific diseases</p>
+                    </div>
+                    <div class="application-card">
+                        <div class="application-icon">👵</div>
+                        <div class="application-name">Adult Immunization</div>
+                        <p>Boosters and age-specific vaccines</p>
+                    </div>
+                    <div class="application-card">
+                        <div class="application-icon">🐕</div>
+                        <div class="application-name">Veterinary Use</div>
+                        <p>Animal health and zoonotic disease prevention</p>
+                    </div>
+                    <div class="application-card">
+                        <div class="application-icon">🎯</div>
+                        <div class="application-name">Therapeutic Vaccines</div>
+                        <p>Cancer treatment and chronic disease management</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <h3>Interesting Facts</h3>
+                <ul class="impact-list">
+                    <li>The word "vaccine" comes from the Latin word "vacca" meaning cow, honoring Jenner's use of cowpox</li>
+                    <li>Smallpox vaccination was made compulsory in England in 1853, with objectors facing fines</li>
+                    <li>The last natural case of smallpox occurred in 1977 in Somalia</li>
+                    <li>Vaccines prevented an estimated 37 million deaths between 2000 and 2019</li>
+                    <li>mRNA vaccine technology had been in development for decades before COVID-19</li>
+                    <li>The cold chain requirement for some vaccines makes distribution challenging in remote areas</li>
+                    <li>Vaccine hesitancy was named one of the top 10 global health threats by WHO in 2019</li>
+                </ul>
+            </div>
+            
+            <div class="info-section">
+                <h3>Key Medical Pioneers</h3>
+                <p>The development of vaccination involved numerous scientists, doctors, and researchers across centuries:</p>
+                
+                <ul class="impact-list">
+                    <li><strong>Edward Jenner</strong> (1749-1823) - Father of immunology, developed smallpox vaccine</li>
+                    <li><strong>Louis Pasteur</strong> (1822-1895) - Developed rabies vaccine and pasteurization</li>
+                    <li><strong>Jonas Salk</strong> (1914-1995) - Created first successful polio vaccine</li>
+                    <li><strong>Albert Sabin</strong> (1906-1993) - Developed oral polio vaccine</li>
+                    <li><strong>Maurice Hilleman</strong> (1919-2005) - Developed over 40 vaccines including MMR</li>
+                    <li><strong>Katalin Karikó</strong> (1955-) - Pioneer of mRNA technology used in COVID-19 vaccines</li>
+                    <li><strong>Uğur Şahin & Özlem Türeci</strong> - Founders of BioNTech, developed first mRNA COVID vaccine</li>
+                </ul>
+                
+                <p>This remarkable progression of medical science demonstrates how collaborative research and international cooperation can conquer humanity's deadliest threats. From Jenner's simple observation to modern genetic technology, vaccination continues to evolve as our most powerful tool against infectious diseases.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h3>World Government Inventions Portal</h3>
+                <p>Documenting the 100 greatest inventions that transformed human civilization and shaped our modern world.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="CaseStudy.html">Home</a></li>
+                    <li><a href="Inventions.html">All Inventions</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Categories</h3>
+                <ul>
+                    <li><a href="category-medicine.html">Medicine</a></li>
+                    <li><a href="category-public-health.html">Public Health</a></li>
+                    <li><a href="category-18th-century.html">18th Century</a></li>
+                    <li><a href="category-biology.html">Biology</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container copyright">
+            <p>&copy; 2023 World Government. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Simple interaction for the timeline
+            const timelineItems = document.querySelectorAll('.timeline-item');
+            
+            timelineItems.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateX(5px)';
+                    this.style.transition = 'transform 0.3s ease';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateX(0)';
+                });
+            });
+            
+            // Interactive evolution cards
+            const evolutionCards = document.querySelectorAll('.evolution-card');
+            
+            evolutionCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.boxShadow = '0 8px 25px rgba(39, 174, 96, 0.2)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.boxShadow = '0 4px 15px rgba(0,0,0,0.1)';
+                });
+            });
+            
+            // Interactive stat cards
+            const statCards = document.querySelectorAll('.stat-card');
+            
+            statCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.05)';
+                    this.style.transition = 'transform 0.3s ease';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+            
+            // Interactive application cards
+            const applicationCards = document.querySelectorAll('.application-card');
+            
+            applicationCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.boxShadow = '0 8px 25px rgba(39, 174, 96, 0.2)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.boxShadow = '0 4px 15px rgba(0,0,0,0.1)';
+                });
+            });
+            
+            console.log('Vaccination detail page loaded');
+        });
+    </script>
+</body>
+</html>
